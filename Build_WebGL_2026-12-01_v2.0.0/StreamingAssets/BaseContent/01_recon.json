@@ -1,0 +1,2644 @@
+{
+  "id": "01_recon",
+  "contentPackId": "BaseContent",
+  "name": "1. Footprinting and Reconnaissance",
+  "description": "Review the Farline Transit Archive's public exposure across eight briefings. Interpret search records, document properties, email headers, registration, DNS, and network observations. Apply the same evidence skills to a new museum case and give its board a findings report and opening recommendation.",
+  "stages": [
+    {
+      "id": "RECON_C01_HEADER",
+      "stageType": "HEADER",
+      "stageText": "1. Footprinting and Authorization"
+    },
+    {
+      "id": "RECON_C01_BRIEF",
+      "stageType": "DIALOGUE",
+      "stageText": "Farline Transit Archive opens its railway exhibit next week. During rehearsal, the curator found an unexpected listing for one of the guides. I've assembled a fictional evidence packet for our review. The board needs to know what the records show, what remains uncertain, and who can check it.",
+      "characterName": "June Park",
+      "characterSpriteId": "npc_n_01"
+    },
+    {
+      "id": "RECON_C01_MAP",
+      "stageType": "MAP_INTERACTION",
+      "stageText": "Select the Omaha review desk on the map to open the work order.",
+      "characterName": "June Park",
+      "characterSpriteId": "npc_n_01",
+      "latitude": 41.2565,
+      "longitude": -95.9345,
+      "locationId": "RECON_OMAHA_REVIEW_DESK",
+      "iconId": ""
+    },
+    {
+      "id": "RECON_C01_SCOPE_LESSON",
+      "stageType": "DIALOGUE",
+      "stageText": "Footprinting builds a picture of what can be learned about an organization from available information. We start with the work order. It defines the records, permitted methods and person who can approve a change.",
+      "characterName": "June Park",
+      "characterSpriteId": "npc_n_01",
+      "resourceId": "recon-authorization"
+    },
+    {
+      "id": "RECON_C01_SCOPE_RECORD",
+      "stageType": "DIALOGUE",
+      "stageText": "<line-height=125%><color=#7CC7FF><b><noparse>SIMULATED WORK ORDER | RECON-01</noparse></b></color>\n<color=#DCE6F0><color=#F2C879><noparse>Review date:</noparse></color><noparse> 12 May 2026</noparse>\n<color=#F2C879><noparse>Subject:</noparse></color><noparse> Farline public exhibit guides under farline.example</noparse>\n<color=#F2C879><noparse>Permitted:</noparse></color><noparse> Review supplied records. Ask the coordinator for written scope changes.</noparse>\n<color=#F2C879><noparse>Restricted:</noparse></color><noparse> Live site requests, direct staff contact and materials from partner systems.</noparse>\n<color=#F2C879><noparse>Incoming lead:</noparse></color><noparse> Farline catalog extract plus a suggestion to verify it via the partner portal.</noparse></color></line-height>",
+      "characterName": "June Park",
+      "characterSpriteId": "npc_n_01",
+      "resourceId": "recon-authorization"
+    },
+    {
+      "id": "RECON_C01_SCOPE_QUESTION",
+      "stageType": "QUESTION",
+      "stageText": "Which action fits the current work order?",
+      "characterName": "June Park",
+      "characterSpriteId": "npc_n_01",
+      "resourceId": "recon-authorization",
+      "answers": [
+        "Review the supplied Farline extract and refer the proposed portal check to the coordinator.",
+        "Pause all Farline review until the partner's portal is added to the work order.",
+        "Ask the partner team to check the portal directly and send its results.",
+        "Request the current Farline page and leave the partner portal for the coordinator."
+      ],
+      "correctAnswerIndex": 0,
+      "incorrectAnswerText": "The supplied extract is within scope. A live request or direct contact needs a change from the coordinator.",
+      "moneyReward": 40,
+      "legendReward": 5
+    },
+    {
+      "id": "RECON_C01_SCOPE_DEBRIEF",
+      "stageType": "DIALOGUE",
+      "stageText": "Log the Farline catalog extract under RECON-01. Record the partner portal as a separate lead for the coordinator so the Farline review can continue.",
+      "characterName": "June Park",
+      "characterSpriteId": "npc_n_01",
+      "resourceId": "recon-authorization"
+    },
+    {
+      "id": "RECON_C01_CONTACT_LESSON",
+      "stageType": "DIALOGUE",
+      "stageText": "To classify a collection method, ask what it contacts. Opening a local copy and reading a saved third-party index entry work from records already in the packet. Requesting a page from the subject's site creates fresh contact with its service.",
+      "characterName": "June Park",
+      "characterSpriteId": "npc_n_01",
+      "resourceId": "recon-direct-contact"
+    },
+    {
+      "id": "RECON_C01_CONTACT_RECORD",
+      "stageType": "DIALOGUE",
+      "stageText": "<line-height=125%><color=#7CC7FF><b><noparse>SIMULATED PROPOSED REVIEW METHODS | RECON-02</noparse></b></color>\n<color=#DCE6F0><color=#F2C879><noparse>A:</noparse></color><noparse> Open the supplied guide PDF in the case viewer.</noparse>\n<color=#F2C879><noparse>B:</noparse></color><noparse> Read a saved archive catalog entry included in this packet.</noparse>\n<color=#F2C879><noparse>C:</noparse></color><noparse> Ask the Farline publication server for the current guide page.</noparse>\n<color=#F2C879><noparse>Work order:</noparse></color><noparse> Supplied records only.</noparse></color></line-height>",
+      "characterName": "June Park",
+      "characterSpriteId": "npc_n_01",
+      "resourceId": "recon-direct-contact"
+    },
+    {
+      "id": "RECON_C01_CONTACT_QUESTION",
+      "stageType": "QUESTION",
+      "stageText": "Which method would contact Farline's live service?",
+      "characterName": "June Park",
+      "characterSpriteId": "npc_n_01",
+      "resourceId": "recon-direct-contact",
+      "answers": [
+        "A and B",
+        "A only",
+        "C only",
+        "B and C"
+      ],
+      "correctAnswerIndex": 2,
+      "incorrectAnswerText": "Look at where the method gets the data. A and B read supplied copies. C would request a fresh response from Farline.",
+      "moneyReward": 40,
+      "legendReward": 5
+    },
+    {
+      "id": "RECON_C01_CONTACT_DEBRIEF",
+      "stageType": "DIALOGUE",
+      "stageText": "Record the PDF and catalog entry as supplied artifacts. The server request belongs in the scope-change queue, where the coordinator can review its purpose.",
+      "characterName": "June Park",
+      "characterSpriteId": "npc_n_01",
+      "resourceId": "recon-direct-contact"
+    },
+    {
+      "id": "RECON_C01_CLAIM_LESSON",
+      "stageType": "DIALOGUE",
+      "stageText": "Keep the source and date with each observation. A search catalog can tell us what it listed when it was captured. Current availability needs separate evidence, such as an owner-supplied publication record.",
+      "characterName": "June Park",
+      "characterSpriteId": "npc_n_01",
+      "resourceId": "recon-dated-claims"
+    },
+    {
+      "id": "RECON_C01_CLAIM_RECORD",
+      "stageType": "DIALOGUE",
+      "stageText": "<line-height=125%><color=#7CC7FF><b><noparse>SIMULATED SAVED CATALOG EXTRACT | RECON-03</noparse></b></color>\n<color=#DCE6F0><color=#F2C879><noparse>Captured:</noparse></color><noparse> 5 May 2026</noparse>\n<color=#F2C879><noparse>Listing:</noparse></color><noparse> Opening Week Guide</noparse>\n<color=#F2C879><noparse>Publisher shown:</noparse></color><noparse> Farline Transit Archive</noparse>\n<color=#F2C879><noparse>Review date:</noparse></color><noparse> 12 May 2026</noparse>\n<color=#F2C879><noparse>Other records:</noparse></color><noparse> The packet contains no later publication record or availability check.</noparse></color></line-height>",
+      "characterName": "June Park",
+      "characterSpriteId": "npc_n_01",
+      "resourceId": "recon-dated-claims"
+    },
+    {
+      "id": "RECON_C01_CLAIM_QUESTION",
+      "stageType": "QUESTION",
+      "stageText": "Which sentence can go into the evidence log?",
+      "characterName": "June Park",
+      "characterSpriteId": "npc_n_01",
+      "resourceId": "recon-dated-claims",
+      "answers": [
+        "The guide was available on 12 May because it appeared in the catalog on 5 May.",
+        "The catalog listed the guide on 5 May. Its availability on 12 May is unverified.",
+        "The publisher withdrew the guide between 5 and 12 May.",
+        "The guide first went public on 5 May, when the catalog was captured."
+      ],
+      "correctAnswerIndex": 1,
+      "incorrectAnswerText": "The capture date belongs to the listing. It does not establish publication, withdrawal or availability on another date.",
+      "moneyReward": 40,
+      "legendReward": 5
+    },
+    {
+      "id": "RECON_C01_CLAIM_DEBRIEF",
+      "stageType": "DIALOGUE",
+      "stageText": "Carry RECON-03 forward with the capture date. An owner-approved publication record could clarify its status on the review date.",
+      "characterName": "June Park",
+      "characterSpriteId": "npc_n_01",
+      "resourceId": "recon-dated-claims"
+    },
+    {
+      "id": "RECON_C01_MINIMUM_LESSON",
+      "stageType": "DIALOGUE",
+      "stageText": "Keep the smallest record that supports the finding. If unexpected personal data arrives, stop reviewing that material, note the package reference and scope issue, and use the approved reporting channel.",
+      "characterName": "June Park",
+      "characterSpriteId": "npc_n_01",
+      "resourceId": "recon-minimum-evidence"
+    },
+    {
+      "id": "RECON_C01_MINIMUM_RECORD",
+      "stageType": "DIALOGUE",
+      "stageText": "<line-height=125%><color=#7CC7FF><b><noparse>SIMULATED INCOMING PACKAGE MANIFEST | RECON-04</noparse></b></color>\n<color=#DCE6F0><color=#F2C879><noparse>Package:</noparse></color><noparse> FT-118</noparse>\n<color=#F2C879><noparse>Expected:</noparse></color><noparse> Public exhibit guide</noparse>\n<color=#F2C879><noparse>Attachment description:</noparse></color><noparse> Volunteer contact sheet marked internal</noparse>\n<color=#F2C879><noparse>Attachment contents:</noparse></color><noparse> Withheld in the case viewer</noparse>\n<color=#F2C879><noparse>Reporting channel:</noparse></color><noparse> Review coordinator's private case queue</noparse></color></line-height>",
+      "characterName": "June Park",
+      "characterSpriteId": "npc_n_01",
+      "resourceId": "recon-minimum-evidence"
+    },
+    {
+      "id": "RECON_C01_MINIMUM_QUESTION",
+      "stageType": "QUESTION",
+      "stageText": "What belongs in the initial note?",
+      "characterName": "June Park",
+      "characterSpriteId": "npc_n_01",
+      "resourceId": "recon-minimum-evidence",
+      "answers": [
+        "An open request asking volunteers to confirm the contact sheet.",
+        "The attachment and its package ID shared with the entire publication team.",
+        "A full copy kept in personal notes until the internal marking can be confirmed.",
+        "The package ID and attachment description sent to the coordinator's private queue."
+      ],
+      "correctAnswerIndex": 3,
+      "incorrectAnswerText": "The package ID and description are enough for the coordinator to locate and triage the issue. The attachment would add out-of-scope personal data.",
+      "moneyReward": 40,
+      "legendReward": 5
+    },
+    {
+      "id": "RECON_C01_MINIMUM_DEBRIEF",
+      "stageType": "DIALOGUE",
+      "stageText": "The coordinator can check the delivery record from FT-118. In the main evidence log, the description is enough to explain why the attachment was set aside.",
+      "characterName": "June Park",
+      "characterSpriteId": "npc_n_01",
+      "resourceId": "recon-minimum-evidence"
+    },
+    {
+      "id": "RECON_C01_DECISION",
+      "stageType": "DECISION",
+      "stageText": "The release board meets at noon. Publication staff can confirm the guide's status by tomorrow. A provisional note can get the lead into today's meeting, and a confirmed note can spare the board a second review. The unexpected attachment has already been referred privately. How should we handle the catalog lead?",
+      "characterName": "Priya Bell",
+      "characterSpriteId": "npc_f_03",
+      "resourceId": "recon-dated-claims",
+      "options": [
+        {
+          "optionText": "Send the board a provisional note now and commit to a follow-up tomorrow.",
+          "moneyReward": 60,
+          "honorReward": 8
+        },
+        {
+          "optionText": "Wait for Publication's confirmation and send one consolidated note tomorrow.",
+          "moneyReward": 60,
+          "honorReward": 8
+        }
+      ]
+    },
+    {
+      "id": "RECON_C01_DECISION_DEBRIEF",
+      "stageType": "DIALOGUE",
+      "stageText": "Today's note trades a second review for earlier visibility. Tomorrow's note gives the board one update after an owner check. In either case, the dated listing and the owner's check belong in separate evidence entries.",
+      "characterName": "Priya Bell",
+      "characterSpriteId": "npc_f_03",
+      "resourceId": "recon-dated-claims"
+    },
+    {
+      "id": "RECON_C01_SKILL",
+      "stageType": "UNLOCK_SKILL",
+      "stageText": "Unlock Scope Review to record your practice in checking permissions and keeping a bounded evidence log.",
+      "characterName": "June Park",
+      "characterSpriteId": "npc_n_01",
+      "resourceId": "recon-authorization",
+      "skillId": "RECON_SCOPE_REVIEW"
+    },
+    {
+      "id": "RECON_C01_HANDOFF",
+      "stageType": "DIALOGUE",
+      "stageText": "Our handoff is ready: RECON-03 records a guide listing on 5 May. Publications owns the current-status check. The coordinator has the partner lead and the separate attachment referral. The public records team can use the dated listing to review the approved guide editions.",
+      "characterName": "June Park",
+      "characterSpriteId": "npc_n_01",
+      "resourceId": "recon-dated-claims"
+    },
+    {
+      "id": "RECON_C02_HEADER",
+      "stageType": "HEADER",
+      "stageText": "2. Search and Public Archives"
+    },
+    {
+      "id": "RECON_C02_BRIEF",
+      "stageType": "DIALOGUE",
+      "stageText": "The Omaha handoff records a listing for the Opening Week Guide on 5 May. Our public records desk has three dated records for that lead and two saved search sets. Let's work out which edition they describe and what Publications still needs to check.",
+      "characterName": "June Park",
+      "characterSpriteId": "npc_n_01"
+    },
+    {
+      "id": "RECON_C02_MAP",
+      "stageType": "MAP_INTERACTION",
+      "stageText": "Select the Des Moines public records desk to open the supplied search and archive packet.",
+      "characterName": "June Park",
+      "characterSpriteId": "npc_n_01",
+      "latitude": 41.5868,
+      "longitude": -93.625,
+      "locationId": "RECON_DES_MOINES_PUBLIC_RECORDS",
+      "iconId": ""
+    },
+    {
+      "id": "RECON_C02_FILTER_LESSON",
+      "stageType": "DIALOGUE",
+      "stageText": "Start with the authorized subject and match it to fields the saved search set exposes. Filtering reduces the number of records to review. Keep the filter settings with any finding so a reviewer can see the boundaries of the result.",
+      "characterName": "June Park",
+      "characterSpriteId": "npc_n_01",
+      "resourceId": "recon-search-filters"
+    },
+    {
+      "id": "RECON_C02_FILTER_RECORD",
+      "stageType": "DIALOGUE",
+      "stageText": "<line-height=125%><color=#7CC7FF><b><noparse>SIMULATED SEARCH FILTER CARD | RECON-05</noparse></b></color>\n<color=#DCE6F0><color=#F2C879><noparse>Assignment:</noparse></color><noparse> Review official Farline PDF guides about the Railways exhibit.</noparse>\n<color=#F2C879><noparse>Subject values:</noparse></color><noparse> Railways exhibit | All subjects</noparse>\n<color=#F2C879><noparse>Publisher values:</noparse></color><noparse> Farline Transit Archive | Any publisher</noparse>\n<color=#F2C879><noparse>Format values:</noparse></color><noparse> PDF guide | Web notice</noparse>\n<color=#F2C879><noparse>Source:</noparse></color><noparse> Saved search set supplied under the work order.</noparse></color></line-height>",
+      "characterName": "June Park",
+      "characterSpriteId": "npc_n_01",
+      "resourceId": "recon-search-filters"
+    },
+    {
+      "id": "RECON_C02_FILTER_QUESTION",
+      "stageType": "QUESTION",
+      "stageText": "Which filter set matches the assignment?",
+      "characterName": "June Park",
+      "characterSpriteId": "npc_n_01",
+      "resourceId": "recon-search-filters",
+      "answers": [
+        "Railways exhibit, any publisher, PDF guide.",
+        "Railways exhibit, Farline Transit Archive, PDF guide.",
+        "All subjects, Farline Transit Archive, PDF guide.",
+        "Railways exhibit, Farline Transit Archive, web notice."
+      ],
+      "correctAnswerIndex": 1,
+      "incorrectAnswerText": "The subject is Railways, the publisher is Farline, and the requested format is a PDF guide. Dropping one of those filters changes the result set.",
+      "moneyReward": 40,
+      "legendReward": 5
+    },
+    {
+      "id": "RECON_C02_FILTER_DEBRIEF",
+      "stageType": "DIALOGUE",
+      "stageText": "Save the three selections next to RECON-05. If another reviewer finds a web notice or a copy elsewhere, keep that record as separate evidence.",
+      "characterName": "June Park",
+      "characterSpriteId": "npc_n_01",
+      "resourceId": "recon-search-filters"
+    },
+    {
+      "id": "RECON_C02_EDITION_LESSON",
+      "stageType": "DIALOGUE",
+      "stageText": "Guides can keep their names between editions. Compare edition IDs and dates before you use a search result or saved copy to support a statement about what the publisher approved.",
+      "characterName": "June Park",
+      "characterSpriteId": "npc_n_01",
+      "resourceId": "recon-search-previews"
+    },
+    {
+      "id": "RECON_C02_EDITION_RECORD",
+      "stageType": "DIALOGUE",
+      "stageText": "<line-height=125%><color=#7CC7FF><b><noparse>SIMULATED EDITION COMPARISON | RECON-06</noparse></b></color>\n<color=#DCE6F0><color=#F2C879><noparse>Search preview, 5 May:</noparse></color><noparse> Opening Week Guide | R1 | Platform entrance</noparse>\n<color=#F2C879><noparse>Saved copy, 6 May:</noparse></color><noparse> Opening Week Guide | R1 | Platform entrance</noparse>\n<color=#F2C879><noparse>Farline catalog, 9 May:</noparse></color><noparse> Opening Week Guide | R2 | North Hall entrance | Approved for release</noparse>\n<color=#F2C879><noparse>Review request:</noparse></color><noparse> Identify the approved edition and its entrance in the publisher record dated 9 May.</noparse></color></line-height>",
+      "characterName": "June Park",
+      "characterSpriteId": "npc_n_01",
+      "resourceId": "recon-search-previews"
+    },
+    {
+      "id": "RECON_C02_EDITION_QUESTION",
+      "stageType": "QUESTION",
+      "stageText": "Which citation answers the review request?",
+      "characterName": "June Park",
+      "characterSpriteId": "npc_n_01",
+      "resourceId": "recon-search-previews",
+      "answers": [
+        "The 5 May preview documents R1 and the Platform entrance.",
+        "The 6 May saved copy documents R1 and the Platform entrance.",
+        "Any result titled Opening Week Guide establishes the North Hall entrance.",
+        "The 9 May Farline catalog documents R2 and the North Hall entrance."
+      ],
+      "correctAnswerIndex": 3,
+      "incorrectAnswerText": "Only the Farline catalog is a publisher record for 9 May and identifies the approved edition. The R1 entries describe an older edition.",
+      "moneyReward": 40,
+      "legendReward": 5
+    },
+    {
+      "id": "RECON_C02_EDITION_DEBRIEF",
+      "stageType": "DIALOGUE",
+      "stageText": "Use RECON-06 for the R2 approval and the North Hall entrance. The two R1 records explain the earlier lead and stay in the evidence log with their original dates.",
+      "characterName": "June Park",
+      "characterSpriteId": "npc_n_01",
+      "resourceId": "recon-search-previews"
+    },
+    {
+      "id": "RECON_C02_TIMELINE_LESSON",
+      "stageType": "DIALOGUE",
+      "stageText": "Set the records in date order and keep the action attached to each date. A withdrawal from a publisher's distribution list and a later search listing can both be real.",
+      "characterName": "June Park",
+      "characterSpriteId": "npc_n_01",
+      "resourceId": "recon-archive-timeline"
+    },
+    {
+      "id": "RECON_C02_TIMELINE_RECORD",
+      "stageType": "DIALOGUE",
+      "stageText": "<line-height=125%><color=#7CC7FF><b><noparse>SIMULATED WITHDRAWAL TIMELINE | RECON-07</noparse></b></color>\n<color=#DCE6F0><color=#F2C879><noparse>6 May, independent archive:</noparse></color><noparse> Capture shows R1 in the guide collection.</noparse>\n<color=#F2C879><noparse>8 May, Publications notice:</noparse></color><noparse> R1 withdrawn from Farline distribution.</noparse>\n<color=#F2C879><noparse>10 May, saved search snapshot:</noparse></color><noparse> An R1 listing remains in the index.</noparse>\n<color=#F2C879><noparse>12 May, case review:</noparse></color><noparse> Packet contains no current access check for R1.</noparse></color></line-height>",
+      "characterName": "June Park",
+      "characterSpriteId": "npc_n_01",
+      "resourceId": "recon-archive-timeline"
+    },
+    {
+      "id": "RECON_C02_TIMELINE_QUESTION",
+      "stageType": "QUESTION",
+      "stageText": "Which summary can the release board use?",
+      "characterName": "June Park",
+      "characterSpriteId": "npc_n_01",
+      "resourceId": "recon-archive-timeline",
+      "answers": [
+        "R1 was captured on 6 May, withdrawn on 8 May and listed on 10 May. Access on 12 May is unverified.",
+        "The 10 May listing establishes that the publisher reversed the withdrawal and restored R1.",
+        "The 8 May withdrawal removed all copies and search entries for R1 at that time.",
+        "The archive capture proves R1 was first published on 6 May and available on 12 May."
+      ],
+      "correctAnswerIndex": 0,
+      "incorrectAnswerText": "The 10 May record shows index visibility. The packet supplies no current access result for 12 May and no publisher reversal.",
+      "moneyReward": 40,
+      "legendReward": 5
+    },
+    {
+      "id": "RECON_C02_TIMELINE_DEBRIEF",
+      "stageType": "DIALOGUE",
+      "stageText": "Link each of those dates to the corresponding artifact. Ask Publications to confirm the status of the original R1 distribution location and keep the archive and index observations in the handoff.",
+      "characterName": "June Park",
+      "characterSpriteId": "npc_n_01",
+      "resourceId": "recon-archive-timeline"
+    },
+    {
+      "id": "RECON_C02_COVERAGE_LESSON",
+      "stageType": "DIALOGUE",
+      "stageText": "When a search finds nothing, read the coverage line. A catalog for the current edition and an independent collection of prior copies may give different answers to the same title or edition question.",
+      "characterName": "June Park",
+      "characterSpriteId": "npc_n_01",
+      "resourceId": "recon-search-coverage"
+    },
+    {
+      "id": "RECON_C02_COVERAGE_RECORD",
+      "stageType": "DIALOGUE",
+      "stageText": "<line-height=125%><color=#7CC7FF><b><noparse>SIMULATED SAVED COVERAGE COMPARISON | RECON-08</noparse></b></color>\n<color=#DCE6F0><color=#F2C879><noparse>Farline current catalog, 12 May:</noparse></color><noparse> Current Farline guide PDFs only. R1 matches: 0.</noparse>\n<color=#F2C879><noparse>Independent railway archive, 12 May:</noparse></color><noparse> Historical guide PDFs and exhibit notices. R1 matches: 1.</noparse>\n<color=#F2C879><noparse>Scope:</noparse></color><noparse> Supplied result sets for Opening Week Guide, edition R1.</noparse></color></line-height>",
+      "characterName": "June Park",
+      "characterSpriteId": "npc_n_01",
+      "resourceId": "recon-search-coverage"
+    },
+    {
+      "id": "RECON_C02_COVERAGE_QUESTION",
+      "stageType": "QUESTION",
+      "stageText": "Which finding fits both supplied searches?",
+      "characterName": "June Park",
+      "characterSpriteId": "npc_n_01",
+      "resourceId": "recon-search-coverage",
+      "answers": [
+        "R1 is available from Farline because the independent archive lists it.",
+        "Neither search set has evidence of an R1 entry.",
+        "The current Farline catalog has no R1 match. The historical index lists one.",
+        "The historical index must be wrong because the current catalog has zero matches."
+      ],
+      "correctAnswerIndex": 2,
+      "incorrectAnswerText": "The current catalog excludes prior copies and the historical index includes them. The zero belongs to the current Farline catalog.",
+      "moneyReward": 40,
+      "legendReward": 5
+    },
+    {
+      "id": "RECON_C02_COVERAGE_DEBRIEF",
+      "stageType": "DIALOGUE",
+      "stageText": "Record the zero under the current Farline coverage and the one under the historical coverage. That distinction gives Publications an owner check and a separate archive reference.",
+      "characterName": "June Park",
+      "characterSpriteId": "npc_n_01",
+      "resourceId": "recon-search-coverage"
+    },
+    {
+      "id": "RECON_C02_DECISION",
+      "stageType": "DECISION",
+      "stageText": "The visitor desk prints route cards this afternoon. We can share the R2 approval now with the R1 uncertainty clearly marked. Publications can also verify the former source location before we send a consolidated note tomorrow. The desk can pause printing if we wait. Which handoff should I make?",
+      "characterName": "Priya Bell",
+      "characterSpriteId": "npc_f_03",
+      "resourceId": "recon-archive-timeline",
+      "options": [
+        {
+          "optionText": "Share the approved R2 entrance today and mark R1 access as unverified.",
+          "moneyReward": 60,
+          "honorReward": 8
+        },
+        {
+          "optionText": "Ask the desk to pause printing and send one update after the owner check.",
+          "moneyReward": 60,
+          "honorReward": 8
+        }
+      ]
+    },
+    {
+      "id": "RECON_C02_DECISION_DEBRIEF",
+      "stageType": "DIALOGUE",
+      "stageText": "An early update lets the visitor desk use the approved R2 entrance today and creates a follow-up tomorrow. A pause gives the desk a single combined update and costs a print slot. Publications owns the R1 availability check in either handoff.",
+      "characterName": "Priya Bell",
+      "characterSpriteId": "npc_f_03",
+      "resourceId": "recon-archive-timeline"
+    },
+    {
+      "id": "RECON_C02_SKILL",
+      "stageType": "UNLOCK_SKILL",
+      "stageText": "Unlock Search Evidence Review to record your practice in filtering saved results and reconciling search, archive, and publisher records.",
+      "characterName": "June Park",
+      "characterSpriteId": "npc_n_01",
+      "resourceId": "recon-search-coverage",
+      "skillId": "RECON_C02_SEARCH_EVIDENCE_REVIEW"
+    },
+    {
+      "id": "RECON_C02_HANDOFF",
+      "stageType": "DIALOGUE",
+      "stageText": "R2 is approved, and our log records the separate dates for the R1 capture, withdrawal, and index entry. The visitor desk has the relevant edition details. Next, let's ask the communications office what its public announcements and syndicated copies add to the exposure picture.",
+      "characterName": "June Park",
+      "characterSpriteId": "npc_n_01",
+      "resourceId": "recon-search-previews"
+    },
+    {
+      "id": "RECON_C03_HEADER",
+      "stageType": "HEADER",
+      "stageText": "3. Organizational and People Exposure"
+    },
+    {
+      "id": "RECON_C03_BRIEF",
+      "stageType": "DIALOGUE",
+      "stageText": "Des Moines confirmed R2 as the approved edition. I need a source for the entrance announcement, a check on what the public records actually reveal about our infrastructure, and a short referral the site team can act on.",
+      "characterName": "Priya Bell",
+      "characterSpriteId": "npc_f_03"
+    },
+    {
+      "id": "RECON_C03_MAP",
+      "stageType": "MAP_INTERACTION",
+      "stageText": "Select the Milwaukee communications office to open the supplied records.",
+      "characterName": "Priya Bell",
+      "characterSpriteId": "npc_f_03",
+      "latitude": 43.0389,
+      "longitude": -87.9065,
+      "locationId": "RECON_MILWAUKEE_COMMUNICATIONS",
+      "iconId": ""
+    },
+    {
+      "id": "RECON_C03_SOURCES_LESSON",
+      "stageType": "DIALOGUE",
+      "stageText": "A source answers the question it was prepared to document. A funding filing can define a project, a release can document what the publisher announced, and a vacancy can describe a role. Check dates and the actual wording before using any of them.",
+      "characterName": "Priya Bell",
+      "characterSpriteId": "npc_f_03",
+      "resourceId": "recon-c03-sources"
+    },
+    {
+      "id": "RECON_C03_SOURCES_RECORD",
+      "stageType": "DIALOGUE",
+      "stageText": "<line-height=125%><color=#7CC7FF><b><noparse>SIMULATED ORGANIZATIONAL SOURCE PACKET | RECON-09</noparse></b></color>\n<color=#DCE6F0><color=#F2C879><noparse>3 May funding filing:</noparse></color><noparse> Funds access improvements for the Railways exhibit. Entrance selection pending.</noparse>\n<color=#F2C879><noparse>9 May Farline release:</noparse></color><noparse> Opening Week Guide R2. North Hall announced as the entrance.</noparse>\n<color=#F2C879><noparse>10 May vacancy posting:</noparse></color><noparse> Visitor assistants wanted. Staff may rotate between North and East halls.</noparse></color></line-height>",
+      "characterName": "Priya Bell",
+      "characterSpriteId": "npc_f_03",
+      "resourceId": "recon-c03-sources"
+    },
+    {
+      "id": "RECON_C03_SOURCES_QUESTION",
+      "stageType": "QUESTION",
+      "stageText": "Which record supports saying that Farline announced North Hall as the public entrance for R2?",
+      "characterName": "Priya Bell",
+      "characterSpriteId": "npc_f_03",
+      "resourceId": "recon-c03-sources",
+      "answers": [
+        "The funding filing, which funds access improvements.",
+        "The vacancy posting, which lists North Hall among possible assignments.",
+        "The Farline release, which announces North Hall for R2.",
+        "The funding filing and vacancy posting, which together identify the entrance."
+      ],
+      "correctAnswerIndex": 2,
+      "incorrectAnswerText": "Check the stated purpose and wording. Only the 9 May release identifies the announced entrance for that edition.",
+      "moneyReward": 40,
+      "legendReward": 5
+    },
+    {
+      "id": "RECON_C03_SOURCES_DEBRIEF",
+      "stageType": "DIALOGUE",
+      "stageText": "Cite the dated release for the announcement. The funding filing and staff rotation remain relevant to their own questions. The visitor desk can confirm any later entrance changes.",
+      "characterName": "Priya Bell",
+      "characterSpriteId": "npc_f_03",
+      "resourceId": "recon-c03-sources"
+    },
+    {
+      "id": "RECON_C03_HIRING_LESSON",
+      "stageType": "DIALOGUE",
+      "stageText": "Hiring criteria can include transferable experience, future plans, or the equipment used in a training environment. An owner-approved architecture note can answer a narrower question about equipment actually deployed.",
+      "characterName": "Priya Bell",
+      "characterSpriteId": "npc_f_03",
+      "resourceId": "recon-c03-hiring"
+    },
+    {
+      "id": "RECON_C03_HIRING_RECORD",
+      "stageType": "DIALOGUE",
+      "stageText": "<line-height=125%><color=#7CC7FF><b><noparse>SIMULATED HIRING AND ARCHITECTURE EXCERPTS | RECON-10</noparse></b></color>\n<color=#DCE6F0><color=#F2C879><noparse>Vacancy, 10 May:</noparse></color><noparse> Experience with PineRelay or a similar edge service is desirable.</noparse>\n<color=#F2C879><noparse>Architecture note, 12 May:</noparse></color><noparse> The public exhibit site serves via a managed edge. Provider field omitted.</noparse>\n<color=#F2C879><noparse>Review question:</noparse></color><noparse> Can the communications note identify the public site's edge provider?</noparse></color></line-height>",
+      "characterName": "Priya Bell",
+      "characterSpriteId": "npc_f_03",
+      "resourceId": "recon-c03-hiring"
+    },
+    {
+      "id": "RECON_C03_HIRING_QUESTION",
+      "stageType": "QUESTION",
+      "stageText": "Which claim can communications substantiate from these records?",
+      "characterName": "Priya Bell",
+      "characterSpriteId": "npc_f_03",
+      "resourceId": "recon-c03-hiring",
+      "answers": [
+        "The exhibit site uses a managed edge. The provider is unconfirmed.",
+        "The exhibit site's managed edge is PineRelay.",
+        "Farline has selected PineRelay for its next managed edge.",
+        "Farline operates separate production edges for PineRelay and its other provider."
+      ],
+      "correctAnswerIndex": 0,
+      "incorrectAnswerText": "The architecture note establishes a managed edge. The vacancy names an example skill and leaves the provider unconfirmed.",
+      "moneyReward": 40,
+      "legendReward": 5
+    },
+    {
+      "id": "RECON_C03_HIRING_DEBRIEF",
+      "stageType": "DIALOGUE",
+      "stageText": "Carry the managed-edge statement and its date into the site handoff. Tomas can use the approved inventory when a finding depends on a specific platform.",
+      "characterName": "Priya Bell",
+      "characterSpriteId": "npc_f_03",
+      "resourceId": "recon-c03-hiring"
+    },
+    {
+      "id": "RECON_C03_ORIGINS_LESSON",
+      "stageType": "DIALOGUE",
+      "stageText": "A new publisher can copy an old claim. Keep each item's publication record and track where the underlying statement came from. For corroboration, seek evidence based on a separate observation.",
+      "characterName": "Priya Bell",
+      "characterSpriteId": "npc_f_03",
+      "resourceId": "recon-c03-origins"
+    },
+    {
+      "id": "RECON_C03_ORIGINS_RECORD",
+      "stageType": "DIALOGUE",
+      "stageText": "<line-height=125%><color=#7CC7FF><b><noparse>SIMULATED RELEASE LINEAGE AND OPERATIONS LOG | RECON-11</noparse></b></color>\n<color=#DCE6F0><color=#F2C879><noparse>Station Weekly, 10 May:</noparse></color><noparse> North Hall planned | source: Farline release FL-09</noparse>\n<color=#F2C879><noparse>Rail District Bulletin, 11 May:</noparse></color><noparse> North Hall planned | source: Station Weekly reprint of FL-09</noparse>\n<color=#F2C879><noparse>Visitor desk rehearsal log, 12 May:</noparse></color><noparse> Staff verified the R2 signs on site at North Hall.</noparse></color></line-height>",
+      "characterName": "Priya Bell",
+      "characterSpriteId": "npc_f_03",
+      "resourceId": "recon-c03-origins"
+    },
+    {
+      "id": "RECON_C03_ORIGINS_QUESTION",
+      "stageType": "QUESTION",
+      "stageText": "Which combination captures the provenance and corroborates the North Hall preparation?",
+      "characterName": "Priya Bell",
+      "characterSpriteId": "npc_f_03",
+      "resourceId": "recon-c03-origins",
+      "answers": [
+        "Count both publications as independent because different outlets printed them.",
+        "Count only the newer bulletin and treat its later date as independent verification.",
+        "Use the rehearsal log as the source for both publications because it describes the same entrance.",
+        "Group both publications under FL-09 and use the rehearsal log for a separate observation."
+      ],
+      "correctAnswerIndex": 3,
+      "incorrectAnswerText": "Both publications trace back to FL-09. The rehearsal log documents an on-site check by the visitor desk.",
+      "moneyReward": 40,
+      "legendReward": 5
+    },
+    {
+      "id": "RECON_C03_ORIGINS_DEBRIEF",
+      "stageType": "DIALOGUE",
+      "stageText": "Keep the two publication dates in the lineage. The rehearsal log corroborates preparation at North Hall as of 12 May. The public opening itself remains a later event.",
+      "characterName": "Priya Bell",
+      "characterSpriteId": "npc_f_03",
+      "resourceId": "recon-c03-origins"
+    },
+    {
+      "id": "RECON_C03_PRIVACY_LESSON",
+      "stageType": "DIALOGUE",
+      "stageText": "A public communications review can record accidental personal exposure from an approved summary. Keep the publication reference, the exposed field category, and the owner who can correct the source. Use the official case channel.",
+      "characterName": "Priya Bell",
+      "characterSpriteId": "npc_f_03",
+      "resourceId": "recon-c03-privacy"
+    },
+    {
+      "id": "RECON_C03_PRIVACY_RECORD",
+      "stageType": "DIALOGUE",
+      "stageText": "<line-height=125%><color=#7CC7FF><b><noparse>SIMULATED PUBLICATION QA SUMMARY | RECON-12</noparse></b></color>\n<color=#DCE6F0><color=#F2C879><noparse>Owner-supplied reference:</noparse></color><noparse> Opening Week Guide R2 | metadata entry F3</noparse>\n<color=#F2C879><noparse>Observed:</noparse></color><noparse> F3 contains an individual volunteer contact field. The value is withheld in this summary.</noparse>\n<color=#F2C879><noparse>Public alternative:</noparse></color><noparse> The visitor desk already has an approved shared contact channel.</noparse>\n<color=#F2C879><noparse>Correction route:</noparse></color><noparse> Publication corrections queue. Tomas receives approved site referrals.</noparse></color></line-height>",
+      "characterName": "Priya Bell",
+      "characterSpriteId": "npc_f_03",
+      "resourceId": "recon-c03-privacy"
+    },
+    {
+      "id": "RECON_C03_PRIVACY_QUESTION",
+      "stageType": "QUESTION",
+      "stageText": "Which evidence can the site team use to check F3 while avoiding further circulation of the contact value?",
+      "characterName": "Priya Bell",
+      "characterSpriteId": "npc_f_03",
+      "resourceId": "recon-c03-privacy",
+      "answers": [
+        "Send the full guide metadata with the case details to the general visitor inbox.",
+        "Enter the guide edition, F3 field category, and correction request in the publication queue.",
+        "Replace the shared visitor contact channel and close the report on F3.",
+        "Give the publication queue only the guide title and omit its edition and the field reference."
+      ],
+      "correctAnswerIndex": 1,
+      "incorrectAnswerText": "The edition and field reference let the owner find the concern. The category explains the correction request without disclosing a personal value.",
+      "moneyReward": 40,
+      "legendReward": 5
+    },
+    {
+      "id": "RECON_C03_PRIVACY_DEBRIEF",
+      "stageType": "DIALOGUE",
+      "stageText": "Open the correction in the publication queue and link RECON-12. The web owner can inspect the approved evidence and test a sanitized replacement.",
+      "characterName": "Priya Bell",
+      "characterSpriteId": "npc_f_03",
+      "resourceId": "recon-c03-privacy"
+    },
+    {
+      "id": "RECON_C03_DECISION",
+      "stageType": "DECISION",
+      "stageText": "Tomas has the F3 referral. Visitor staff could receive a short internal note now to handle questions about contact information, or we could wait and send one update alongside the revised guide. The contact field won't appear in either note. Which timing fits the visitor desk?",
+      "characterName": "Priya Bell",
+      "characterSpriteId": "npc_f_03",
+      "resourceId": "recon-c03-privacy",
+      "options": [
+        {
+          "optionText": "Notify the visitor desk now and follow up when the revised guide is ready.",
+          "moneyReward": 60,
+          "honorReward": 8
+        },
+        {
+          "optionText": "Send one staff update when the revised guide is ready.",
+          "moneyReward": 60,
+          "honorReward": 8
+        }
+      ]
+    },
+    {
+      "id": "RECON_C03_DECISION_DEBRIEF",
+      "stageType": "DIALOGUE",
+      "stageText": "An early note lets the desk answer current questions and adds a second notification when the guide changes. The combined update gives staff one set of instructions, with the current contact channel in use until then.",
+      "characterName": "Priya Bell",
+      "characterSpriteId": "npc_f_03",
+      "resourceId": "recon-c03-privacy"
+    },
+    {
+      "id": "RECON_C03_SKILL",
+      "stageType": "UNLOCK_SKILL",
+      "stageText": "Unlock Public Source Verification to record your practice in matching claims to sources, checking provenance, and limiting exposure in referrals.",
+      "characterName": "Priya Bell",
+      "characterSpriteId": "npc_f_03",
+      "resourceId": "recon-c03-origins",
+      "skillId": "RECON_C03_PUBLIC_SOURCE_VERIFICATION"
+    },
+    {
+      "id": "RECON_C03_HANDOFF",
+      "stageType": "DIALOGUE",
+      "stageText": "The communications record confirms the North Hall announcement, links the reprints to their source, and leaves the edge provider open. I've sent Publication Corrections the R2 field reference and the QA summary. Tomas will review the saved website records and the guide's metadata before releasing a replacement.",
+      "characterName": "Priya Bell",
+      "characterSpriteId": "npc_f_03",
+      "resourceId": "recon-c03-privacy"
+    },
+    {
+      "id": "RECON_C04_HEADER",
+      "stageType": "HEADER",
+      "stageText": "4. Website and Document Evidence"
+    },
+    {
+      "id": "RECON_C04_BRIEF",
+      "stageType": "DIALOGUE",
+      "stageText": "Priya sent Publication Corrections the R2 guide and its F3 field reference. The visitor desk needs the North Hall directions to stay available. Our saved website records and document proofs will show which parts of the publication need a change.",
+      "characterName": "Tomas Reed",
+      "characterSpriteId": "npc_m_02"
+    },
+    {
+      "id": "RECON_C04_MAP",
+      "stageType": "MAP_INTERACTION",
+      "stageText": "Select the Chicago site operations desk to open the publication evidence packet.",
+      "characterName": "Tomas Reed",
+      "characterSpriteId": "npc_m_02",
+      "latitude": 41.8781,
+      "longitude": -87.6298,
+      "locationId": "RECON_CHICAGO_SITE_OPERATIONS",
+      "iconId": ""
+    },
+    {
+      "id": "RECON_C04_EDGE_LESSON",
+      "stageType": "DIALOGUE",
+      "stageText": "The managed edge handles requests for the public guide. Its software can add response headers before the visitor receives the page. An owner-maintained inventory can tell us which layer supplied a field in a saved response.",
+      "characterName": "Tomas Reed",
+      "characterSpriteId": "npc_m_02",
+      "resourceId": "recon-c04-edge"
+    },
+    {
+      "id": "RECON_C04_EDGE_RECORD",
+      "stageType": "DIALOGUE",
+      "stageText": "<line-height=125%><color=#7CC7FF><b><noparse>SIMULATED HTTP HEADER AND OWNER INVENTORY | RECON-13</noparse></b></color>\n<color=#DCE6F0><color=#F2C879><noparse>Saved response:</noparse></color><noparse> 12 May, guides.farline.example</noparse>\n<color=#F2C879><noparse>Server:</noparse></color><noparse> ExhibitEdge</noparse>\n<color=#F2C879><noparse>Content-Type:</noparse></color><noparse> text/html</noparse>\n<color=#F2C879><noparse>Owner inventory:</noparse></color><noparse> Chicago gateway writes the Server header for public guide responses.</noparse>\n<color=#F2C879><noparse>Origin inventory:</noparse></color><noparse> Application stack omitted from this public review packet.</noparse></color></line-height>",
+      "characterName": "Tomas Reed",
+      "characterSpriteId": "npc_m_02",
+      "resourceId": "recon-c04-edge"
+    },
+    {
+      "id": "RECON_C04_EDGE_QUESTION",
+      "stageType": "QUESTION",
+      "stageText": "Which observation belongs in the evidence log?",
+      "characterName": "Tomas Reed",
+      "characterSpriteId": "npc_m_02",
+      "resourceId": "recon-c04-edge",
+      "answers": [
+        "The origin runs ExhibitEdge because that value appears in the Server header.",
+        "The gateway writes the observed ExhibitEdge header. Origin software remains unverified.",
+        "Both layers run ExhibitEdge because they serve the same public guide.",
+        "The response type identifies the origin application even when the header comes from the gateway."
+      ],
+      "correctAnswerIndex": 1,
+      "incorrectAnswerText": "The inventory attributes Server to the gateway. Content-Type describes the representation. The packet leaves the origin stack open.",
+      "moneyReward": 40,
+      "legendReward": 5
+    },
+    {
+      "id": "RECON_C04_EDGE_DEBRIEF",
+      "stageType": "DIALOGUE",
+      "stageText": "Record the gateway and the captured header together under RECON-13. If the review later needs the origin stack, request that field from the infrastructure owner.",
+      "characterName": "Tomas Reed",
+      "characterSpriteId": "npc_m_02",
+      "resourceId": "recon-c04-edge"
+    },
+    {
+      "id": "RECON_C04_TEMPLATE_LESSON",
+      "stageType": "DIALOGUE",
+      "stageText": "A shared page template can carry labels for components prepared for future editions. To assess a current deployment, compare the label with an owner record for that version of the page.",
+      "characterName": "Tomas Reed",
+      "characterSpriteId": "npc_m_02",
+      "resourceId": "recon-c04-template"
+    },
+    {
+      "id": "RECON_C04_TEMPLATE_RECORD",
+      "stageType": "DIALOGUE",
+      "stageText": "<line-height=125%><color=#7CC7FF><b><noparse>SIMULATED SAVED PAGE EXCERPT | RECON-14</noparse></b></color>\n<color=#DCE6F0><color=#F2C879><noparse>Capture:</noparse></color><noparse> 12 May, guide landing page R2</noparse>\n<color=#F2C879><noparse>HTML:</noparse></color><noparse> <aside data-template=\"route-preview\" hidden>Route preview</aside></noparse>\n<color=#F2C879><noparse>Publication QA record:</noparse></color><noparse> R2 deploy manifest lists directions and opening hours. Route Preview remains a design prototype.</noparse>\n<color=#F2C879><noparse>Template register:</noparse></color><noparse> The route-preview placeholder ships with the shared template.</noparse></color></line-height>",
+      "characterName": "Tomas Reed",
+      "characterSpriteId": "npc_m_02",
+      "resourceId": "recon-c04-template"
+    },
+    {
+      "id": "RECON_C04_TEMPLATE_QUESTION",
+      "stageType": "QUESTION",
+      "stageText": "What does the supplied record establish about Route Preview?",
+      "characterName": "Tomas Reed",
+      "characterSpriteId": "npc_m_02",
+      "resourceId": "recon-c04-template",
+      "answers": [
+        "It was active for all visitors because the heading text appears in the saved HTML.",
+        "It ran only at the origin because the public HTML uses a hidden element.",
+        "It was deployed for the visitor desk because the shared template includes the placeholder.",
+        "The shared template includes a placeholder. Publication QA records Route Preview as a prototype."
+      ],
+      "correctAnswerIndex": 3,
+      "incorrectAnswerText": "The markup identifies a template element. The dated QA record gives the feature's recorded deployment state for R2.",
+      "moneyReward": 40,
+      "legendReward": 5
+    },
+    {
+      "id": "RECON_C04_TEMPLATE_DEBRIEF",
+      "stageType": "DIALOGUE",
+      "stageText": "Log the placeholder as a template observation. Keep the QA record alongside it so a future reviewer can distinguish the page structure from the feature's status.",
+      "characterName": "Tomas Reed",
+      "characterSpriteId": "npc_m_02",
+      "resourceId": "recon-c04-template"
+    },
+    {
+      "id": "RECON_C04_METADATA_LESSON",
+      "stageType": "DIALOGUE",
+      "stageText": "A PDF carries visible content and file properties. Both can inherit material from an earlier template. Review the guide and its properties together to see where the field entered the publication.",
+      "characterName": "Tomas Reed",
+      "characterSpriteId": "npc_m_02",
+      "resourceId": "recon-c04-metadata"
+    },
+    {
+      "id": "RECON_C04_METADATA_RECORD",
+      "stageType": "DIALOGUE",
+      "stageText": "<line-height=125%><color=#7CC7FF><b><noparse>SIMULATED DOCUMENT PROPERTY COMPARISON | RECON-15</noparse></b></color>\n<color=#DCE6F0><color=#F2C879><noparse>R2 visible page:</noparse></color><noparse> North Hall directions and public ticket desk</noparse>\n<color=#F2C879><noparse>R2 file properties:</noparse></color><noparse> F3 Author Contact present. Value withheld.</noparse>\n<color=#F2C879><noparse>Template register:</noparse></color><noparse> Legacy staff proof exports F3 Author Contact.</noparse>\n<color=#F2C879><noparse>Public template policy:</noparse></color><noparse> Use the public ticket desk on the page. Omit Author Contact from file properties.</noparse></color></line-height>",
+      "characterName": "Tomas Reed",
+      "characterSpriteId": "npc_m_02",
+      "resourceId": "recon-c04-metadata"
+    },
+    {
+      "id": "RECON_C04_METADATA_QUESTION",
+      "stageType": "QUESTION",
+      "stageText": "Which correction and proof check match the evidence?",
+      "characterName": "Tomas Reed",
+      "characterSpriteId": "npc_m_02",
+      "resourceId": "recon-c04-metadata",
+      "answers": [
+        "Keep the approved ticket desk, export from the public template, and check the new PDF properties for F3.",
+        "Remove the ticket desk from the visible page and retain the legacy export template.",
+        "Change the visible guide title and compare the new filename with R2.",
+        "Replace the public ticket desk with the Author Contact field, then review page layout."
+      ],
+      "correctAnswerIndex": 0,
+      "incorrectAnswerText": "F3 appears in the file properties and comes from the legacy template. The public ticket desk is approved for the visible guide.",
+      "moneyReward": 40,
+      "legendReward": 5
+    },
+    {
+      "id": "RECON_C04_METADATA_DEBRIEF",
+      "stageType": "DIALOGUE",
+      "stageText": "Publication Corrections can use the F3 field reference and the clean-proof check. Preserve the North Hall directions and public ticket desk in the next edition.",
+      "characterName": "Tomas Reed",
+      "characterSpriteId": "npc_m_02",
+      "resourceId": "recon-c04-metadata"
+    },
+    {
+      "id": "RECON_C04_REPLACEMENT_LESSON",
+      "stageType": "DIALOGUE",
+      "stageText": "Proof approval and public release are separate records. A clean proof shows what the replacement contains. A dated publication record confirms when visitors receive it. Earlier copies may still exist with other custodians.",
+      "characterName": "Tomas Reed",
+      "characterSpriteId": "npc_m_02",
+      "resourceId": "recon-c04-replacement"
+    },
+    {
+      "id": "RECON_C04_REPLACEMENT_RECORD",
+      "stageType": "DIALOGUE",
+      "stageText": "<line-height=125%><color=#7CC7FF><b><noparse>SIMULATED REPLACEMENT REVIEW | RECON-16</noparse></b></color>\n<color=#DCE6F0><color=#F2C879><noparse>R2 proof:</noparse></color><noparse> F3 Author Contact present in properties. Value withheld.</noparse>\n<color=#F2C879><noparse>R3 QA proof:</noparse></color><noparse> Directions and public ticket desk present. F3 absent from file properties.</noparse>\n<color=#F2C879><noparse>Publish queue:</noparse></color><noparse> R3 proof approved. Cutover confirmation pending.</noparse>\n<color=#F2C879><noparse>Independent archive note:</noparse></color><noparse> R2 listed on 12 May. The supplied note gives no current retrieval check.</noparse></color></line-height>",
+      "characterName": "Tomas Reed",
+      "characterSpriteId": "npc_m_02",
+      "resourceId": "recon-c04-replacement"
+    },
+    {
+      "id": "RECON_C04_REPLACEMENT_QUESTION",
+      "stageType": "QUESTION",
+      "stageText": "Which handoff accurately describes R3 and the earlier copy?",
+      "characterName": "Tomas Reed",
+      "characterSpriteId": "npc_m_02",
+      "resourceId": "recon-c04-replacement",
+      "answers": [
+        "R3 is public now and the R2 archive entry can be closed as resolved.",
+        "R3 needs the same F3 correction because an independent archive still lists R2.",
+        "R3 passed the F3 proof check. Confirm the public cutover and track the archive listing separately.",
+        "Replacement should be marked complete as soon as Publications withdraws the R2 listing."
+      ],
+      "correctAnswerIndex": 2,
+      "incorrectAnswerText": "The QA record covers the R3 proof. The queue lacks cutover confirmation, and the independent archive note covers a separate dated R2 listing.",
+      "moneyReward": 40,
+      "legendReward": 5
+    },
+    {
+      "id": "RECON_C04_REPLACEMENT_DEBRIEF",
+      "stageType": "DIALOGUE",
+      "stageText": "Keep three entries in the case log: R3 proof passed, public cutover pending, and R2 archive follow-up assigned. The visitor desk can direct people to the approved ticket desk while Publications verifies the release.",
+      "characterName": "Tomas Reed",
+      "characterSpriteId": "npc_m_02",
+      "resourceId": "recon-c04-replacement"
+    },
+    {
+      "id": "RECON_C04_DECISION",
+      "stageType": "DECISION",
+      "stageText": "The R3 proof is approved. We can ask Publications to release it today and check related brochures separately, or pause printed distribution until those brochures are reviewed. While printing is paused, the visitor desk can give people the North Hall directions. Which plan should I send?",
+      "characterName": "Tomas Reed",
+      "characterSpriteId": "npc_m_02",
+      "resourceId": "recon-c04-replacement",
+      "options": [
+        {
+          "optionText": "Release the checked R3 today and queue the sibling brochures for review.",
+          "moneyReward": 60,
+          "honorReward": 8
+        },
+        {
+          "optionText": "Pause printing and complete the related brochure checks before the combined release.",
+          "moneyReward": 60,
+          "honorReward": 8
+        }
+      ]
+    },
+    {
+      "id": "RECON_C04_DECISION_DEBRIEF",
+      "stageType": "DIALOGUE",
+      "stageText": "An early R3 release gives the desk a checked edition sooner and creates a later brochure review. A combined release puts the checks in one cycle and keeps the desk on its manual directions until printing resumes. Publications owns confirmation of the actual cutover.",
+      "characterName": "Tomas Reed",
+      "characterSpriteId": "npc_m_02",
+      "resourceId": "recon-c04-replacement"
+    },
+    {
+      "id": "RECON_C04_SKILL",
+      "stageType": "UNLOCK_SKILL",
+      "stageText": "Unlock Publication Evidence Review to record your practice connecting what a visitor sees with the relevant source records.",
+      "characterName": "Tomas Reed",
+      "characterSpriteId": "npc_m_02",
+      "resourceId": "recon-c04-replacement",
+      "skillId": "RECON_C04_PUBLICATION_EVIDENCE_REVIEW"
+    },
+    {
+      "id": "RECON_C04_HANDOFF",
+      "stageType": "DIALOGUE",
+      "stageText": "I've given the service center the approved R3 proof reference and the public ticket desk contact. A staff member has reported a message about distributing the updated guide. The Detroit service center has the saved message and the official publication instructions for review.",
+      "characterName": "Tomas Reed",
+      "characterSpriteId": "npc_m_02",
+      "resourceId": "recon-c04-metadata"
+    },
+    {
+      "id": "RECON_C05_HEADER",
+      "stageType": "HEADER",
+      "stageText": "5. Email and Social Exposure"
+    },
+    {
+      "id": "RECON_C05_BRIEF",
+      "stageType": "DIALOGUE",
+      "stageText": "Detroit has the R3 proof reference and a staff report about its distribution. The public release confirmation is still pending. The service center has prepared a saved mail extract and the official publication record for our review.",
+      "characterName": "Priya Bell",
+      "characterSpriteId": "npc_f_03"
+    },
+    {
+      "id": "RECON_C05_MAP",
+      "stageType": "MAP_INTERACTION",
+      "stageText": "Select the Detroit service center marker to open the mail triage packet.",
+      "characterName": "Priya Bell",
+      "characterSpriteId": "npc_f_03",
+      "latitude": 42.3314,
+      "longitude": -83.0458,
+      "locationId": "RECON_DETROIT_SERVICE_CENTER",
+      "iconId": ""
+    },
+    {
+      "id": "RECON_C05_RELAY_LESSON",
+      "stageType": "DIALOGUE",
+      "stageText": "A mail system records where it accepted a message. Start with the receiving entry your mail team can verify from its own gateway log. The displayed sender and earlier header lines describe different parts of the message and its reported route.",
+      "characterName": "Priya Bell",
+      "characterSpriteId": "npc_f_03",
+      "resourceId": "recon-c05-relay"
+    },
+    {
+      "id": "RECON_C05_RELAY_RECORD",
+      "stageType": "DIALOGUE",
+      "stageText": "<line-height=125%><color=#7CC7FF><b><noparse>SIMULATED MAIL ROUTE EXTRACT | RECON-17</noparse></b></color>\n<color=#DCE6F0><color=#F2C879><noparse>Case:</noparse></color><noparse> DET-215, saved extract at 09:23 UTC</noparse>\n<color=#F2C879><noparse>Displayed From:</noparse></color><noparse> Farline Guides Desk</noparse>\n<color=#F2C879><noparse>Received, gateway verified:</noparse></color><noparse> from handoff.farline-mail.example by intake.farline.example at 09:20 UTC</noparse>\n<color=#F2C879><noparse>Earlier Received, outside trust boundary:</noparse></color><noparse> from send.publisher.example by handoff.farline-mail.example at 09:19 UTC</noparse></color></line-height>",
+      "characterName": "Priya Bell",
+      "characterSpriteId": "npc_f_03",
+      "resourceId": "recon-c05-relay"
+    },
+    {
+      "id": "RECON_C05_RELAY_QUESTION",
+      "stageType": "QUESTION",
+      "stageText": "Which relay does the Farline gateway log independently identify as its immediate peer?",
+      "characterName": "Priya Bell",
+      "characterSpriteId": "npc_f_03",
+      "resourceId": "recon-c05-relay",
+      "answers": [
+        "send.publisher.example",
+        "intake.farline.example",
+        "The service behind the displayed Farline Guides Desk name",
+        "handoff.farline-mail.example"
+      ],
+      "correctAnswerIndex": 3,
+      "incorrectAnswerText": "Read the verified Received line. Its from value is the peer seen by the receiving gateway. The by value is that gateway, and our log does not verify the earlier hop.",
+      "moneyReward": 40,
+      "legendReward": 5
+    },
+    {
+      "id": "RECON_C05_RELAY_DEBRIEF",
+      "stageType": "DIALOGUE",
+      "stageText": "Keep both the peer and the trust boundary in the triage record. We can attribute the immediate delivery hop and leave earlier routing open.",
+      "characterName": "Priya Bell",
+      "characterSpriteId": "npc_f_03",
+      "resourceId": "recon-c05-relay"
+    },
+    {
+      "id": "RECON_C05_AUTH_LESSON",
+      "stageType": "DIALOGUE",
+      "stageText": "A domain authentication result tells us something about the domain in a message and its authenticated sending identity. An approval to publish comes from the Publications record. Check both before accepting a distribution request.",
+      "characterName": "Priya Bell",
+      "characterSpriteId": "npc_f_03",
+      "resourceId": "recon-c05-auth"
+    },
+    {
+      "id": "RECON_C05_AUTH_RECORD",
+      "stageType": "DIALOGUE",
+      "stageText": "<line-height=125%><color=#7CC7FF><b><noparse>SIMULATED AUTHENTICATION AND RELEASE RECORD | RECON-18</noparse></b></color>\n<color=#DCE6F0><color=#F2C879><noparse>Case:</noparse></color><noparse> DET-215</noparse>\n<color=#F2C879><noparse>Gateway result:</noparse></color><noparse> DMARC pass. The authenticated DKIM signing domain aligns with the From domain farline.example.</noparse>\n<color=#F2C879><noparse>Staff report:</noparse></color><noparse> Message claims an R3 distribution window has opened.</noparse>\n<color=#F2C879><noparse>Publications record:</noparse></color><noparse> R3 proof approved. Release confirmation still pending.</noparse></color></line-height>",
+      "characterName": "Priya Bell",
+      "characterSpriteId": "npc_f_03",
+      "resourceId": "recon-c05-auth"
+    },
+    {
+      "id": "RECON_C05_AUTH_QUESTION",
+      "stageType": "QUESTION",
+      "stageText": "What can the service center conclude from these records?",
+      "characterName": "Priya Bell",
+      "characterSpriteId": "npc_f_03",
+      "resourceId": "recon-c05-auth",
+      "answers": [
+        "The DMARC pass confirms that Publications authorized R3 distribution.",
+        "The domain result supports the message's domain alignment. Check distribution separately with Publications.",
+        "The pending release record shows that the mail gateway's DMARC pass was inaccurate.",
+        "The aligned signing domain identifies the individual who approved the request."
+      ],
+      "correctAnswerIndex": 1,
+      "incorrectAnswerText": "DMARC alignment is evidence about domain authentication. The release record answers a separate question about whether staff are authorized to distribute R3.",
+      "moneyReward": 40,
+      "legendReward": 5
+    },
+    {
+      "id": "RECON_C05_AUTH_DEBRIEF",
+      "stageType": "DIALOGUE",
+      "stageText": "Record the pass as a domain-level result. Keep the release status pending until the publication owner confirms it through the approved process.",
+      "characterName": "Priya Bell",
+      "characterSpriteId": "npc_f_03",
+      "resourceId": "recon-c05-auth"
+    },
+    {
+      "id": "RECON_C05_PROCESS_LESSON",
+      "stageType": "DIALOGUE",
+      "stageText": "A request can sound familiar and still bypass the official process. Check the claimed authority against the normal workflow. If the records disagree, use the reporting route already listed in that workflow.",
+      "characterName": "Priya Bell",
+      "characterSpriteId": "npc_f_03",
+      "resourceId": "recon-c05-process"
+    },
+    {
+      "id": "RECON_C05_PROCESS_RECORD",
+      "stageType": "DIALOGUE",
+      "stageText": "<line-height=125%><color=#7CC7FF><b><noparse>SIMULATED SERVICE DESK COMPARISON | RECON-19</noparse></b></color>\n<color=#DCE6F0><color=#F2C879><noparse>Reported discrepancy:</noparse></color><noparse> The message attributes immediate circulation of R3 to a manager.</noparse>\n<color=#F2C879><noparse>Official instruction:</noparse></color><noparse> R3 circulation begins when Publications marks its release ticket Confirmed.</noparse>\n<color=#F2C879><noparse>Ticket state:</noparse></color><noparse> Proof approved. Release confirmation pending.</noparse>\n<color=#F2C879><noparse>Reporting route:</noparse></color><noparse> Report a distribution discrepancy in the Mail Security queue.</noparse></color></line-height>",
+      "characterName": "Priya Bell",
+      "characterSpriteId": "npc_f_03",
+      "resourceId": "recon-c05-process"
+    },
+    {
+      "id": "RECON_C05_PROCESS_QUESTION",
+      "stageType": "QUESTION",
+      "stageText": "Which action follows the service center's procedure?",
+      "characterName": "Priya Bell",
+      "characterSpriteId": "npc_f_03",
+      "resourceId": "recon-c05-process",
+      "answers": [
+        "Keep circulation on hold and report DET-215 through the Mail Security queue.",
+        "Proceed with circulation because the message cites management.",
+        "Close the discrepancy because the proof already passed its review.",
+        "Wait for more messages before recording or routing the discrepancy."
+      ],
+      "correctAnswerIndex": 0,
+      "incorrectAnswerText": "The ticket has only proof approval. The official instruction defines release confirmation as the trigger and provides the queue for a discrepancy.",
+      "moneyReward": 40,
+      "legendReward": 5
+    },
+    {
+      "id": "RECON_C05_PROCESS_DEBRIEF",
+      "stageType": "DIALOGUE",
+      "stageText": "The message report and the release ticket answer different questions. The security queue can review the message while Publications controls when R3 enters circulation.",
+      "characterName": "Priya Bell",
+      "characterSpriteId": "npc_f_03",
+      "resourceId": "recon-c05-process"
+    },
+    {
+      "id": "RECON_C05_RETENTION_LESSON",
+      "stageType": "DIALOGUE",
+      "stageText": "A case note is useful when another reviewer can match it to the right record and reproduce the triage decision from the relevant fields. Use a restricted queue and refer to the saved evidence instead of duplicating unrelated data.",
+      "characterName": "Priya Bell",
+      "characterSpriteId": "npc_f_03",
+      "resourceId": "recon-c05-retention"
+    },
+    {
+      "id": "RECON_C05_RETENTION_RECORD",
+      "stageType": "DIALOGUE",
+      "stageText": "<line-height=125%><color=#7CC7FF><b><noparse>SIMULATED EVIDENCE RETENTION REVIEW | RECON-20</noparse></b></color>\n<color=#DCE6F0><color=#F2C879><noparse>Queue instructions:</noparse></color><noparse> Keep the case ID, verified relay and delivery time, and the reason for referral.</noparse>\n<color=#F2C879><noparse>Gateway record:</noparse></color><noparse> DET-215, handoff.farline-mail.example, 09:20 UTC</noparse>\n<color=#F2C879><noparse>Relevant discrepancy:</noparse></color><noparse> R3 circulation was requested while release confirmation was pending.</noparse>\n<color=#F2C879><noparse>Original remains available:</noparse></color><noparse> Restricted vault reference MAIL-215. The mail thread includes unrelated volunteer details.</noparse></color></line-height>",
+      "characterName": "Priya Bell",
+      "characterSpriteId": "npc_f_03",
+      "resourceId": "recon-c05-retention"
+    },
+    {
+      "id": "RECON_C05_RETENTION_QUESTION",
+      "stageType": "QUESTION",
+      "stageText": "Which note should go into the restricted Mail Security queue?",
+      "characterName": "Priya Bell",
+      "characterSpriteId": "npc_f_03",
+      "resourceId": "recon-c05-retention",
+      "answers": [
+        "Keep the displayed sender and entire quoted thread, then omit the gateway record.",
+        "Copy the original message and all attachments into the queue.",
+        "Keep DET-215, the verified relay and time, the discrepancy, and restricted reference MAIL-215.",
+        "Keep only a generic warning without the case or evidence references."
+      ],
+      "correctAnswerIndex": 2,
+      "incorrectAnswerText": "The queue needs enough to match the delivery and understand the discrepancy. The restricted vault reference preserves access to the original for authorized review.",
+      "moneyReward": 40,
+      "legendReward": 5
+    },
+    {
+      "id": "RECON_C05_RETENTION_DEBRIEF",
+      "stageType": "DIALOGUE",
+      "stageText": "The triage note can be checked against DET-215 and MAIL-215. The original stays restricted, so unrelated volunteer details need no additional copy.",
+      "characterName": "Priya Bell",
+      "characterSpriteId": "npc_f_03",
+      "resourceId": "recon-c05-retention"
+    },
+    {
+      "id": "RECON_C05_DECISION",
+      "stageType": "DECISION",
+      "stageText": "Mail Security has the report and circulation is still on hold. Publications can receive a targeted discrepancy update now, or a consolidated update after the mail owner adds a determination. Early notice gives them time to prepare. A consolidated update keeps the explanation in one place. Which would you choose?",
+      "characterName": "Priya Bell",
+      "characterSpriteId": "npc_f_03",
+      "resourceId": "recon-c05-process",
+      "options": [
+        {
+          "optionText": "Send Publications the targeted discrepancy update now.",
+          "moneyReward": 60,
+          "honorReward": 8
+        },
+        {
+          "optionText": "Wait for the mail owner's determination and send one update.",
+          "moneyReward": 60,
+          "honorReward": 8
+        }
+      ]
+    },
+    {
+      "id": "RECON_C05_DECISION_DEBRIEF",
+      "stageType": "DIALOGUE",
+      "stageText": "The first option gives Publications earlier notice and may require a follow-up. The second produces a fuller update after owner review. Mail Security retains the report and Publications still controls the release in either case.",
+      "characterName": "Priya Bell",
+      "characterSpriteId": "npc_f_03",
+      "resourceId": "recon-c05-process"
+    },
+    {
+      "id": "RECON_C05_SKILL",
+      "stageType": "UNLOCK_SKILL",
+      "stageText": "Unlock Mail Evidence Triage to record your practice reading a mail trace, checking process claims, and preparing a minimal referral.",
+      "characterName": "Priya Bell",
+      "characterSpriteId": "npc_f_03",
+      "resourceId": "recon-c05-retention",
+      "skillId": "RECON_C05_MAIL_EVIDENCE_TRIAGE"
+    },
+    {
+      "id": "RECON_C05_HANDOFF",
+      "stageType": "DIALOGUE",
+      "stageText": "Detroit's service directory authorizes an ownership review for handoff.farline-mail.example, delivery service FL-MAIL-07. The gateway logged it as the immediate peer. Use the identifier at the Cleveland provider liaison desk to check which team owns the service.",
+      "characterName": "Priya Bell",
+      "characterSpriteId": "npc_f_03",
+      "resourceId": "recon-c05-relay"
+    },
+    {
+      "id": "RECON_C06_HEADER",
+      "stageType": "HEADER",
+      "stageText": "6. Registration and Address Ownership"
+    },
+    {
+      "id": "RECON_C06_BRIEF",
+      "stageType": "DIALOGUE",
+      "stageText": "Detroit verified handoff.farline-mail.example as its immediate mail peer and authorized a review of delivery service FL-MAIL-07. We have a saved registration packet and a service directory. Let's find who can answer the referral.",
+      "characterName": "Tomas Reed",
+      "characterSpriteId": "npc_m_02"
+    },
+    {
+      "id": "RECON_C06_MAP",
+      "stageType": "MAP_INTERACTION",
+      "stageText": "Select the Cleveland provider liaison desk to open the approved ownership packet.",
+      "characterName": "Tomas Reed",
+      "characterSpriteId": "npc_m_02",
+      "latitude": 41.4993,
+      "longitude": -81.6944,
+      "locationId": "RECON_CLEVELAND_PROVIDER_LIAISON",
+      "iconId": ""
+    },
+    {
+      "id": "RECON_C06_REGISTRATION_LESSON",
+      "stageType": "DIALOGUE",
+      "stageText": "A registration extract can name the registrar and the designated name server while withholding the registrant. Those fields tell you about separate roles.",
+      "characterName": "Tomas Reed",
+      "characterSpriteId": "npc_m_02",
+      "resourceId": "recon-c06-registration"
+    },
+    {
+      "id": "RECON_C06_REGISTRATION_RECORD",
+      "stageType": "DIALOGUE",
+      "stageText": "<line-height=125%><color=#7CC7FF><b><noparse>SIMULATED DOMAIN REGISTRATION EXTRACT | RECON-21</noparse></b></color>\n<color=#DCE6F0><color=#F2C879><noparse>Name:</noparse></color><noparse> farline-mail.example</noparse></color>\n<color=#DCE6F0><color=#F2C879><noparse>Registrar:</noparse></color><noparse> Northlake Registration Desk</noparse></color>\n<color=#DCE6F0><color=#F2C879><noparse>Name server:</noparse></color><noparse> ns1.harbor-dns.example</noparse></color>\n<color=#DCE6F0><color=#F2C879><noparse>Registrant:</noparse></color><noparse> Withheld by privacy service</noparse></color>\n<color=#DCE6F0><color=#F2C879><noparse>Snapshot:</noparse></color><noparse> 13 May 2026, case FL-MAIL-07</noparse></color></line-height>",
+      "characterName": "Tomas Reed",
+      "characterSpriteId": "npc_m_02",
+      "resourceId": "recon-c06-registration"
+    },
+    {
+      "id": "RECON_C06_REGISTRATION_QUESTION",
+      "stageType": "QUESTION",
+      "stageText": "Which entry can we make using this record alone?",
+      "characterName": "Tomas Reed",
+      "characterSpriteId": "npc_m_02",
+      "answers": [
+        "Harbor DNS is the registrar and Northlake is the registrant.",
+        "Northlake is the registrar, the listed name server is ns1.harbor-dns.example, and the registrant is withheld.",
+        "Northlake is both registrar and registrant, and Harbor is the privacy service.",
+        "Harbor owns the delivery service because its name appears in the server field."
+      ],
+      "correctAnswerIndex": 1,
+      "incorrectAnswerText": "Use the named roles in the extract. The name server field identifies a DNS server and the registrant field is withheld.",
+      "moneyReward": 40,
+      "legendReward": 5,
+      "resourceId": "recon-c06-registration"
+    },
+    {
+      "id": "RECON_C06_REGISTRATION_DEBRIEF",
+      "stageType": "DIALOGUE",
+      "stageText": "Write Northlake under registrar and save the listed name server with the snapshot date. The delivery service owner still needs an inventory match.",
+      "characterName": "Tomas Reed",
+      "characterSpriteId": "npc_m_02",
+      "resourceId": "recon-c06-registration"
+    },
+    {
+      "id": "RECON_C06_ALLOCATION_LESSON",
+      "stageType": "DIALOGUE",
+      "stageText": "Allocation records describe blocks. An owner-supplied inventory describes a service at a particular address. Compare the matching range and the actor each source identifies.",
+      "characterName": "Tomas Reed",
+      "characterSpriteId": "npc_m_02",
+      "resourceId": "recon-c06-allocation"
+    },
+    {
+      "id": "RECON_C06_ALLOCATION_RECORD",
+      "stageType": "DIALOGUE",
+      "stageText": "<line-height=125%><color=#7CC7FF><b><noparse>SIMULATED ALLOCATION AND INVENTORY COMPARISON | RECON-22</noparse></b></color>\n<color=#DCE6F0><color=#F2C879><noparse>Approved peer record:</noparse></color><noparse> FL-MAIL-07 at 192.0.2.40, 13 May</noparse></color>\n<color=#DCE6F0><color=#F2C879><noparse>Parent allocation:</noparse></color><noparse> 192.0.2.0/24, 192.0.2.0 through .255, Lakeway Transit Network</noparse></color>\n<color=#DCE6F0><color=#F2C879><noparse>Reassignment:</noparse></color><noparse> 192.0.2.32/27, 192.0.2.32 through .63, Crosslake Messaging</noparse></color>\n<color=#DCE6F0><color=#F2C879><noparse>Service inventory:</noparse></color><noparse> FL-MAIL-07, managed by Farline Messaging Operations</noparse></color></line-height>",
+      "characterName": "Tomas Reed",
+      "characterSpriteId": "npc_m_02",
+      "resourceId": "recon-c06-allocation"
+    },
+    {
+      "id": "RECON_C06_ALLOCATION_QUESTION",
+      "stageType": "QUESTION",
+      "stageText": "How should you log the address block and operational contact?",
+      "characterName": "Tomas Reed",
+      "characterSpriteId": "npc_m_02",
+      "answers": [
+        "Log the broad /24 and send the service referral to Lakeway because it appears first.",
+        "Log the /27 and treat Crosslake as the service's Farline contact.",
+        "Log the /24 and treat Farline Messaging as the holder of its entire range.",
+        "Log the more specific /27 and use the service inventory to refer the case to Farline Messaging."
+      ],
+      "correctAnswerIndex": 3,
+      "incorrectAnswerText": "The peer address falls within the reassigned /27 and the parent /24. The inventory explicitly assigns the matching service to Farline Messaging.",
+      "moneyReward": 40,
+      "legendReward": 5,
+      "resourceId": "recon-c06-allocation"
+    },
+    {
+      "id": "RECON_C06_ALLOCATION_DEBRIEF",
+      "stageType": "DIALOGUE",
+      "stageText": "Keep the Crosslake reassignment and Farline Messaging inventory as separate references. That gives us allocation context and a service contact.",
+      "characterName": "Tomas Reed",
+      "characterSpriteId": "npc_m_02",
+      "resourceId": "recon-c06-allocation"
+    },
+    {
+      "id": "RECON_C06_GEOGRAPHY_LESSON",
+      "stageType": "DIALOGUE",
+      "stageText": "An address estimate and a provider's office can point to different places. Ask what each location describes and how specific the owner record is.",
+      "characterName": "Tomas Reed",
+      "characterSpriteId": "npc_m_02",
+      "resourceId": "recon-c06-geography"
+    },
+    {
+      "id": "RECON_C06_GEOGRAPHY_RECORD",
+      "stageType": "DIALOGUE",
+      "stageText": "<line-height=125%><color=#7CC7FF><b><noparse>SIMULATED LOCATION EVIDENCE COMPARISON | RECON-23</noparse></b></color>\n<color=#DCE6F0><color=#F2C879><noparse>Address estimate:</noparse></color><noparse> Akron, confidence low, estimate for 192.0.2.40</noparse></color>\n<color=#DCE6F0><color=#F2C879><noparse>Provider listing:</noparse></color><noparse> Cleveland, billing office</noparse></color>\n<color=#DCE6F0><color=#F2C879><noparse>Service owner note:</noparse></color><noparse> FL-MAIL-07 is assigned to the Great Lakes service region.</noparse></color>\n<color=#DCE6F0><color=#F2C879><noparse>Facility field:</noparse></color><noparse> Not provided</noparse></color></line-height>",
+      "characterName": "Tomas Reed",
+      "characterSpriteId": "npc_m_02",
+      "resourceId": "recon-c06-geography"
+    },
+    {
+      "id": "RECON_C06_GEOGRAPHY_QUESTION",
+      "stageType": "QUESTION",
+      "stageText": "What location can we record for FL-MAIL-07?",
+      "characterName": "Tomas Reed",
+      "characterSpriteId": "npc_m_02",
+      "answers": [
+        "The peer runs at an Akron facility.",
+        "The peer runs at the provider's Cleveland office.",
+        "The owner assigns the service to the Great Lakes region. The facility is unconfirmed.",
+        "The service operates at both addresses because two sources gave city names."
+      ],
+      "correctAnswerIndex": 2,
+      "incorrectAnswerText": "The owner note identifies a service region. The estimate and billing office leave the hosting facility open.",
+      "moneyReward": 40,
+      "legendReward": 5,
+      "resourceId": "recon-c06-geography"
+    },
+    {
+      "id": "RECON_C06_GEOGRAPHY_DEBRIEF",
+      "stageType": "DIALOGUE",
+      "stageText": "Use the owner note for the service region. Preserve the estimate as an estimate, and leave the facility field open.",
+      "characterName": "Tomas Reed",
+      "characterSpriteId": "npc_m_02",
+      "resourceId": "recon-c06-geography"
+    },
+    {
+      "id": "RECON_C06_OWNERSHIP_LESSON",
+      "stageType": "DIALOGUE",
+      "stageText": "An old owner record can be accurate for the day it was filed. Compare its date and coverage with the current directory and separate immediate routing from final attribution.",
+      "characterName": "Tomas Reed",
+      "characterSpriteId": "npc_m_02",
+      "resourceId": "recon-c06-ownership"
+    },
+    {
+      "id": "RECON_C06_OWNERSHIP_RECORD",
+      "stageType": "DIALOGUE",
+      "stageText": "<line-height=125%><color=#7CC7FF><b><noparse>SIMULATED OWNERSHIP TIMELINE | RECON-24</noparse></b></color>\n<color=#DCE6F0><color=#F2C879><noparse>5 May inventory:</noparse></color><noparse> FL-MAIL-07 assigned to Farline Web Operations during the cutover.</noparse></color>\n<color=#DCE6F0><color=#F2C879><noparse>12 May transfer ticket:</noparse></color><noparse> Internal handoff accepted by Farline Messaging Operations.</noparse></color>\n<color=#DCE6F0><color=#F2C879><noparse>13 May owner directory:</noparse></color><noparse> Farline Messaging Operations is the current service contact.</noparse></color>\n<color=#DCE6F0><color=#F2C879><noparse>External link:</noparse></color><noparse> Provider confirmation for the effective date of the peer's reassignment is pending.</noparse></color></line-height>",
+      "characterName": "Tomas Reed",
+      "characterSpriteId": "npc_m_02",
+      "resourceId": "recon-c06-ownership"
+    },
+    {
+      "id": "RECON_C06_OWNERSHIP_QUESTION",
+      "stageType": "QUESTION",
+      "stageText": "What would you record for the referral?",
+      "characterName": "Tomas Reed",
+      "characterSpriteId": "npc_m_02",
+      "answers": [
+        "Route to Messaging Operations using the 12–13 May records, and mark the provider reassignment date as pending.",
+        "Route to Web Operations because its inventory entry is the oldest.",
+        "Route to Crosslake because the reassignment entry gives the exact service contact date.",
+        "Avoid recording an internal contact until the provider confirms the reassignment date."
+      ],
+      "correctAnswerIndex": 0,
+      "incorrectAnswerText": "The accepted handoff and current owner directory agree on the internal contact. The pending provider confirmation affects the external link's timing.",
+      "moneyReward": 40,
+      "legendReward": 5,
+      "resourceId": "recon-c06-ownership"
+    },
+    {
+      "id": "RECON_C06_OWNERSHIP_DEBRIEF",
+      "stageType": "DIALOGUE",
+      "stageText": "Include the transfer ticket and owner directory in the evidence note. Messaging can review the service now while the liaison checks the provider's effective date.",
+      "characterName": "Tomas Reed",
+      "characterSpriteId": "npc_m_02",
+      "resourceId": "recon-c06-ownership"
+    },
+    {
+      "id": "RECON_C06_DECISION",
+      "stageType": "DECISION",
+      "stageText": "The referral can go to Messaging Operations today with the provider date marked pending. The provider liaison can also wait for tomorrow's dated confirmation and send one joint update. There is time for either option. Which timing would you choose?",
+      "characterName": "Tomas Reed",
+      "characterSpriteId": "npc_m_02",
+      "options": [
+        {
+          "optionText": "Send the internal referral now and follow up with the provider date.",
+          "moneyReward": 60,
+          "honorReward": 8
+        },
+        {
+          "optionText": "Wait for the provider confirmation and issue a joint update.",
+          "moneyReward": 60,
+          "honorReward": 8
+        }
+      ],
+      "resourceId": "recon-c06-ownership"
+    },
+    {
+      "id": "RECON_C06_DECISION_DEBRIEF",
+      "stageType": "DIALOGUE",
+      "stageText": "An early referral gets Messaging started and adds a follow-up. A joint update waits one day and gives both teams the same dated record at once. Keep the original snapshots in either handoff.",
+      "characterName": "Tomas Reed",
+      "characterSpriteId": "npc_m_02",
+      "resourceId": "recon-c06-ownership"
+    },
+    {
+      "id": "RECON_C06_SKILL",
+      "stageType": "UNLOCK_SKILL",
+      "stageText": "Unlock Registration Record Review to record your practice with allocation, attribution, and dated owner records.",
+      "characterName": "Tomas Reed",
+      "characterSpriteId": "npc_m_02",
+      "skillId": "RECON_C06_REGISTRATION_REVIEW",
+      "resourceId": "recon-c06-ownership"
+    },
+    {
+      "id": "RECON_C06_HANDOFF",
+      "stageType": "DIALOGUE",
+      "stageText": "Messaging Operations is our internal contact. The Pittsburgh DNS desk has authorized a Farline owner snapshot for farline.example. The review packet includes guide and mail names plus a proposed publication change. Compare the supplied records with the approved zone boundary before recommending a change.",
+      "characterName": "Tomas Reed",
+      "characterSpriteId": "npc_m_02",
+      "resourceId": "recon-c06-ownership"
+    },
+    {
+      "id": "RECON_C07_HEADER",
+      "stageType": "HEADER",
+      "stageText": "7. DNS Records and Exposure Controls"
+    },
+    {
+      "id": "RECON_C07_BRIEF",
+      "stageType": "DIALOGUE",
+      "stageText": "Cleveland matched FL-MAIL-07 to Farline Messaging. Pittsburgh sent us a saved snapshot for farline.example and a draft publication change. Before we advise the desk, let's separate the zone boundary, the records it publishes, and the teams responsible for each change.",
+      "characterName": "Tomas Reed",
+      "characterSpriteId": "npc_m_02"
+    },
+    {
+      "id": "RECON_C07_MAP",
+      "stageType": "MAP_INTERACTION",
+      "stageText": "Select the Pittsburgh DNS desk to open the owner-supplied zone packet.",
+      "characterName": "Tomas Reed",
+      "characterSpriteId": "npc_m_02",
+      "latitude": 40.4406,
+      "longitude": -79.9959,
+      "locationId": "RECON_PITTSBURGH_DNS_DESK",
+      "iconId": ""
+    },
+    {
+      "id": "RECON_C07_HIERARCHY_LESSON",
+      "stageType": "DIALOGUE",
+      "stageText": "Read DNS labels from right to left. Match the entire zone by labels to find names below it. A similar spelling elsewhere in the name can point to a different branch of the hierarchy.",
+      "characterName": "Tomas Reed",
+      "characterSpriteId": "npc_m_02",
+      "resourceId": "recon-c07-hierarchy"
+    },
+    {
+      "id": "RECON_C07_HIERARCHY_RECORD",
+      "stageType": "DIALOGUE",
+      "stageText": "<line-height=125%><color=#7CC7FF><b><noparse>SIMULATED SCOPE AND NAME CARD | RECON-25</noparse></b></color>\n<color=#DCE6F0><color=#F2C879><noparse>Review permission:</noparse></color><noparse> farline.example and its child names in the supplied packet</noparse>\n<color=#F2C879><noparse>Name A:</noparse></color><noparse> guides.farline.example</noparse>\n<color=#F2C879><noparse>Name B:</noparse></color><noparse> farline.example.notice.example</noparse>\n<color=#F2C879><noparse>Linked case record:</noparse></color><noparse> handoff.farline-mail.example belongs to the separate Cleveland ownership review</noparse></color></line-height>",
+      "characterName": "Tomas Reed",
+      "characterSpriteId": "npc_m_02",
+      "resourceId": "recon-c07-hierarchy"
+    },
+    {
+      "id": "RECON_C07_HIERARCHY_QUESTION",
+      "stageType": "QUESTION",
+      "stageText": "Which scope note correctly classifies the two proposed names?",
+      "characterName": "Tomas Reed",
+      "characterSpriteId": "npc_m_02",
+      "resourceId": "recon-c07-hierarchy",
+      "answers": [
+        "Both names are within this packet because each contains the approved zone as text.",
+        "Name A is outside the packet because it adds a label. Name B is within it.",
+        "Name A is a child of the approved zone. Name B belongs to another branch.",
+        "Both names are outside the packet because the permission covers only the zone apex."
+      ],
+      "correctAnswerIndex": 2,
+      "incorrectAnswerText": "Compare the rightmost labels. Name A ends in the approved zone labels. In Name B, notice.example sits to their right.",
+      "moneyReward": 40,
+      "legendReward": 5
+    },
+    {
+      "id": "RECON_C07_HIERARCHY_DEBRIEF",
+      "stageType": "DIALOGUE",
+      "stageText": "Keep guides.farline.example in the DNS review. Leave the lookalike outside this packet. The Cleveland owner record remains available as a separate reference.",
+      "characterName": "Tomas Reed",
+      "characterSpriteId": "npc_m_02",
+      "resourceId": "recon-c07-hierarchy"
+    },
+    {
+      "id": "RECON_C07_RECORDS_LESSON",
+      "stageType": "DIALOGUE",
+      "stageText": "An A record associates a name with an IPv4 address. A CNAME points an alias to another name. An MX record identifies a mail exchanger, with a preference value. Read the record type before deciding what the destination represents.",
+      "characterName": "Tomas Reed",
+      "characterSpriteId": "npc_m_02",
+      "resourceId": "recon-c07-records"
+    },
+    {
+      "id": "RECON_C07_RECORDS_RECORD",
+      "stageType": "DIALOGUE",
+      "stageText": "<line-height=125%><color=#7CC7FF><b><noparse>SIMULATED CURRENT OWNER RECORD EXCERPT | RECON-26</noparse></b></color>\n<color=#DCE6F0><color=#F2C879><noparse>Snapshot:</noparse></color><noparse> 14 May 2026, 10:00 UTC</noparse>\n<color=#F2C879><noparse>Web alias:</noparse></color><noparse> guides.farline.example. 300 IN CNAME edge.farline.example.</noparse>\n<color=#F2C879><noparse>Web address:</noparse></color><noparse> edge.farline.example. 300 IN A 203.0.113.21</noparse>\n<color=#F2C879><noparse>Domain mail:</noparse></color><noparse> farline.example. 300 IN MX 10 intake.farline.example.</noparse>\n<color=#F2C879><noparse>Mail address:</noparse></color><noparse> intake.farline.example. 300 IN A 198.51.100.42</noparse></color></line-height>",
+      "characterName": "Tomas Reed",
+      "characterSpriteId": "npc_m_02",
+      "resourceId": "recon-c07-records"
+    },
+    {
+      "id": "RECON_C07_RECORDS_QUESTION",
+      "stageType": "QUESTION",
+      "stageText": "How should the two published associations appear in the evidence log?",
+      "characterName": "Tomas Reed",
+      "characterSpriteId": "npc_m_02",
+      "resourceId": "recon-c07-records",
+      "answers": [
+        "The guide alias points to edge at 203.0.113.21. The domain lists intake at 198.51.100.42 for mail.",
+        "The guide alias points to intake at 198.51.100.42. The domain lists edge for mail.",
+        "The guide alias points to 198.51.100.42 because MX takes priority over CNAME.",
+        "The guide record publishes both addresses as interchangeable web endpoints."
+      ],
+      "correctAnswerIndex": 0,
+      "incorrectAnswerText": "Follow the guide CNAME to the A record for edge. The domain's MX separately names intake as the mail exchanger.",
+      "moneyReward": 40,
+      "legendReward": 5
+    },
+    {
+      "id": "RECON_C07_RECORDS_DEBRIEF",
+      "stageType": "DIALOGUE",
+      "stageText": "Log the published guide and mail relationships separately. The records identify destinations. The owner inventory supplies the operational contacts, and a dated service observation adds evidence about availability.",
+      "characterName": "Tomas Reed",
+      "characterSpriteId": "npc_m_02",
+      "resourceId": "recon-c07-records"
+    },
+    {
+      "id": "RECON_C07_HISTORY_LESSON",
+      "stageType": "DIALOGUE",
+      "stageText": "A resolver can keep an answer in cache for its time to live, or TTL. A saved cache observation can therefore show an older answer after the zone owner has published a replacement. Keep the timestamp and source with each observation.",
+      "characterName": "Tomas Reed",
+      "characterSpriteId": "npc_m_02",
+      "resourceId": "recon-c07-history"
+    },
+    {
+      "id": "RECON_C07_HISTORY_RECORD",
+      "stageType": "DIALOGUE",
+      "stageText": "<line-height=125%><color=#7CC7FF><b><noparse>SIMULATED DATED DNS EVIDENCE COMPARISON | RECON-27</noparse></b></color>\n<color=#DCE6F0><color=#F2C879><noparse>Archive, 12 May:</noparse></color><noparse> guides.farline.example CNAME preview.farline.example</noparse>\n<color=#F2C879><noparse>Owner change log, 14 May 09:55 UTC:</noparse></color><noparse> Guide alias changed from preview to edge</noparse>\n<color=#F2C879><noparse>Saved resolver cache, 14 May 09:58 UTC:</noparse></color><noparse> Earlier answer points to preview. Remaining TTL 120 seconds</noparse>\n<color=#F2C879><noparse>Owner snapshot, 14 May 10:00 UTC:</noparse></color><noparse> Guide alias points to edge</noparse></color></line-height>",
+      "characterName": "Tomas Reed",
+      "characterSpriteId": "npc_m_02",
+      "resourceId": "recon-c07-history"
+    },
+    {
+      "id": "RECON_C07_HISTORY_QUESTION",
+      "stageType": "QUESTION",
+      "stageText": "Which timeline fits all four records?",
+      "characterName": "Tomas Reed",
+      "characterSpriteId": "npc_m_02",
+      "resourceId": "recon-c07-history",
+      "answers": [
+        "The archive confirms that preview still served the guide after the 14 May change.",
+        "The cache observation proves the owner had already rolled back the change.",
+        "The owner snapshot proves every resolver had updated by 10:00 UTC.",
+        "The owner published edge. One saved cache still held preview at 09:58 UTC."
+      ],
+      "correctAnswerIndex": 3,
+      "incorrectAnswerText": "The change log and owner snapshot record edge. The 09:58 record explicitly describes an earlier cached answer and gives its remaining TTL.",
+      "moneyReward": 40,
+      "legendReward": 5
+    },
+    {
+      "id": "RECON_C07_HISTORY_DEBRIEF",
+      "stageType": "DIALOGUE",
+      "stageText": "Record the owner change and the cache observation as separate dated facts. Keep 12 May as historical evidence. The packet leaves the update time for other resolvers open.",
+      "characterName": "Tomas Reed",
+      "characterSpriteId": "npc_m_02",
+      "resourceId": "recon-c07-history"
+    },
+    {
+      "id": "RECON_C07_CONTROLS_LESSON",
+      "stageType": "DIALOGUE",
+      "stageText": "Review two controls before publishing a change. Public records should serve an approved external purpose. Replication for a zone should reach only its approved secondary name servers.",
+      "characterName": "Tomas Reed",
+      "characterSpriteId": "npc_m_02",
+      "resourceId": "recon-c07-controls"
+    },
+    {
+      "id": "RECON_C07_CONTROLS_RECORD",
+      "stageType": "DIALOGUE",
+      "stageText": "<line-height=125%><color=#7CC7FF><b><noparse>SIMULATED PUBLICATION CHANGE REVIEW | RECON-28</noparse></b></color>\n<color=#DCE6F0><color=#F2C879><noparse>Service requirement:</noparse></color><noparse> Guides and intake are public. Collection review is for staff only</noparse>\n<color=#F2C879><noparse>Draft public view:</noparse></color><noparse> guides.farline.example, intake.farline.example, collection-review.farline.example</noparse>\n<color=#F2C879><noparse>Draft replica recipients:</noparse></color><noparse> secondary.harbor-dns.example and retired.farline-dns.example</noparse>\n<color=#F2C879><noparse>Approved recipient:</noparse></color><noparse> secondary.harbor-dns.example only</noparse>\n<color=#F2C879><noparse>Change owner:</noparse></color><noparse> Farline DNS Operations</noparse></color></line-height>",
+      "characterName": "Tomas Reed",
+      "characterSpriteId": "npc_m_02",
+      "resourceId": "recon-c07-controls"
+    },
+    {
+      "id": "RECON_C07_CONTROLS_QUESTION",
+      "stageType": "QUESTION",
+      "stageText": "Which correction should go to Farline DNS Operations?",
+      "characterName": "Tomas Reed",
+      "characterSpriteId": "npc_m_02",
+      "resourceId": "recon-c07-controls",
+      "answers": [
+        "Keep all three public names and remove both replica recipients.",
+        "Keep collection review in the internal view and remove the retired recipient.",
+        "Move guides and intake to the internal view and keep both replica recipients.",
+        "Keep the public view as drafted and replace the approved secondary with the retired one."
+      ],
+      "correctAnswerIndex": 1,
+      "incorrectAnswerText": "The staff name belongs in the internal view. The retired recipient is absent from the approved list, while the Harbor secondary is approved.",
+      "moneyReward": 40,
+      "legendReward": 5
+    },
+    {
+      "id": "RECON_C07_CONTROLS_DEBRIEF",
+      "stageType": "DIALOGUE",
+      "stageText": "Give DNS Operations two checks for the change window. Verify the intended audience for each name and match the replica recipients to the approved list. Keep the guide and mail entries available to their intended audience.",
+      "characterName": "Tomas Reed",
+      "characterSpriteId": "npc_m_02",
+      "resourceId": "recon-c07-controls"
+    },
+    {
+      "id": "RECON_C07_DECISION",
+      "stageType": "DECISION",
+      "stageText": "DNS Operations can remove the retired recipient today and move the staff name during the next staffed window. The owner can also make both corrections in tomorrow's coordinated window. Both schedules are approved. Which change plan would you recommend?",
+      "characterName": "Tomas Reed",
+      "characterSpriteId": "npc_m_02",
+      "resourceId": "recon-c07-controls",
+      "options": [
+        {
+          "optionText": "Remove the retired recipient today and schedule the staff record move.",
+          "moneyReward": 60,
+          "honorReward": 8
+        },
+        {
+          "optionText": "Make both corrections tomorrow in one coordinated window.",
+          "moneyReward": 60,
+          "honorReward": 8
+        }
+      ]
+    },
+    {
+      "id": "RECON_C07_DECISION_DEBRIEF",
+      "stageType": "DIALOGUE",
+      "stageText": "The phased plan closes the retired permission sooner and creates a second check. The coordinated plan keeps the changes in one staffed review. In either case, ask the owner to record the final public view and approved recipient list.",
+      "characterName": "Tomas Reed",
+      "characterSpriteId": "npc_m_02",
+      "resourceId": "recon-c07-controls"
+    },
+    {
+      "id": "RECON_C07_SKILL",
+      "stageType": "UNLOCK_SKILL",
+      "stageText": "Unlock DNS Evidence Review to record your practice with names, record types, and publication controls.",
+      "characterName": "Tomas Reed",
+      "characterSpriteId": "npc_m_02",
+      "resourceId": "recon-c07-controls",
+      "skillId": "RECON_C07_DNS_EVIDENCE_REVIEW"
+    },
+    {
+      "id": "RECON_C07_HANDOFF",
+      "stageType": "DIALOGUE",
+      "stageText": "Buffalo service operations has two saved route snapshots, a dated service observation, and the owner's inventory for the guide destination. Take our published record and its timestamp with you. The Buffalo packet will tell us what each observation can support.",
+      "characterName": "Tomas Reed",
+      "characterSpriteId": "npc_m_02",
+      "resourceId": "recon-c07-controls"
+    },
+    {
+      "id": "RECON_C08_HEADER",
+      "stageType": "HEADER",
+      "stageText": "8. Route and Service Observations"
+    },
+    {
+      "id": "RECON_C08_BRIEF",
+      "stageType": "DIALOGUE",
+      "stageText": "Pittsburgh confirmed the guide's published address at 10:00 UTC. Before Farline files the exhibit report, Buffalo wants us to compare that record with two saved route snapshots, an older index entry, and today's owner inventory.",
+      "characterName": "Tomas Reed",
+      "characterSpriteId": "npc_m_02"
+    },
+    {
+      "id": "RECON_C08_MAP",
+      "stageType": "MAP_INTERACTION",
+      "stageText": "Select the Buffalo service operations desk to open the review packet.",
+      "characterName": "Tomas Reed",
+      "characterSpriteId": "npc_m_02",
+      "latitude": 42.8864,
+      "longitude": -78.8784,
+      "locationId": "RECON_BUFFALO_SERVICE_OPERATIONS",
+      "iconId": ""
+    },
+    {
+      "id": "RECON_C08_GAPS_LESSON",
+      "stageType": "DIALOGUE",
+      "stageText": "A saved route trace lists replies observed at successive steps toward a destination. When one step is blank, check whether later replies were recorded before deciding what remains unknown.",
+      "characterName": "Tomas Reed",
+      "characterSpriteId": "npc_m_02",
+      "resourceId": "recon-c08-gaps"
+    },
+    {
+      "id": "RECON_C08_GAPS_RECORD",
+      "stageType": "DIALOGUE",
+      "stageText": "<line-height=125%><color=#7CC7FF><b><noparse>SIMULATED ROUTE SNAPSHOT | RECON-29</noparse></b></color>\n<color=#DCE6F0><color=#F2C879><noparse>Source and time:</noparse></color><noparse> Owner review point East, 14 May 2026, 10:08 UTC</noparse>\n<color=#F2C879><noparse>Destination:</noparse></color><noparse> 203.0.113.21</noparse>\n<color=#F2C879><noparse>Step 1:</noparse></color><noparse> 192.0.2.1 replied</noparse>\n<color=#F2C879><noparse>Step 2:</noparse></color><noparse> No recorded reply</noparse>\n<color=#F2C879><noparse>Step 3:</noparse></color><noparse> 198.51.100.14 replied</noparse>\n<color=#F2C879><noparse>Step 4:</noparse></color><noparse> 203.0.113.21 replied</noparse></color></line-height>",
+      "characterName": "Tomas Reed",
+      "characterSpriteId": "npc_m_02",
+      "resourceId": "recon-c08-gaps"
+    },
+    {
+      "id": "RECON_C08_GAPS_QUESTION",
+      "stageType": "QUESTION",
+      "stageText": "What can you report about the path recorded from East?",
+      "characterName": "Tomas Reed",
+      "characterSpriteId": "npc_m_02",
+      "resourceId": "recon-c08-gaps",
+      "answers": [
+        "The blank identifies the point where traffic stopped.",
+        "The trace records a gap at step 2 and later replies, including the destination.",
+        "The destination reply establishes uptime throughout the morning.",
+        "The reply at step 3 identifies the device that was silent at step 2."
+      ],
+      "correctAnswerIndex": 1,
+      "incorrectAnswerText": "Step 2 leaves its response unresolved. Steps 3 and 4 still have replies in this capture.",
+      "moneyReward": 40,
+      "legendReward": 5
+    },
+    {
+      "id": "RECON_C08_GAPS_DEBRIEF",
+      "stageType": "DIALOGUE",
+      "stageText": "Log the gap and the destination reply together. The packet gives us an observation from East at 10:08 UTC. The identity and behavior of the missing step remain open.",
+      "characterName": "Tomas Reed",
+      "characterSpriteId": "npc_m_02",
+      "resourceId": "recon-c08-gaps"
+    },
+    {
+      "id": "RECON_C08_VANTAGE_LESSON",
+      "stageType": "DIALOGUE",
+      "stageText": "When comparing route snapshots, keep the capture source, time, and destination beside the hop list. Match recorded addresses and describe the parts of each view that you can compare.",
+      "characterName": "Tomas Reed",
+      "characterSpriteId": "npc_m_02",
+      "resourceId": "recon-c08-vantage"
+    },
+    {
+      "id": "RECON_C08_VANTAGE_RECORD",
+      "stageType": "DIALOGUE",
+      "stageText": "<line-height=125%><color=#7CC7FF><b><noparse>SIMULATED ROUTE COMPARISON | RECON-30</noparse></b></color>\n<color=#DCE6F0><color=#F2C879><noparse>East, 10:08 UTC:</noparse></color><noparse> 1: 192.0.2.1 | 2: no reply | 3: 198.51.100.14 | 4: 203.0.113.21</noparse>\n<color=#F2C879><noparse>West, 10:12 UTC:</noparse></color><noparse> 1: 192.0.2.9 | 2: 198.51.100.30 | 3: 198.51.100.14 | 4: 203.0.113.21</noparse>\n<color=#F2C879><noparse>Date:</noparse></color><noparse> 14 May 2026; both captures supplied by the owner</noparse></color></line-height>",
+      "characterName": "Tomas Reed",
+      "characterSpriteId": "npc_m_02",
+      "resourceId": "recon-c08-vantage"
+    },
+    {
+      "id": "RECON_C08_VANTAGE_QUESTION",
+      "stageType": "QUESTION",
+      "stageText": "Which comparison belongs in the findings?",
+      "characterName": "Tomas Reed",
+      "characterSpriteId": "npc_m_02",
+      "resourceId": "recon-c08-vantage",
+      "answers": [
+        "West identifies the device at East's missing step because the snapshots share step 3.",
+        "The difference at step 1 proves a routing change between 10:08 and 10:12.",
+        "The shared reply at step 3 establishes a single permanent inbound route.",
+        "The captures differ at the first recorded step and share the step 3 and destination replies."
+      ],
+      "correctAnswerIndex": 3,
+      "incorrectAnswerText": "Compare the first recorded replies directly. The common replies make the observed overlap clear, while different sources and times leave unseen paths and the cause of the difference open.",
+      "moneyReward": 40,
+      "legendReward": 5
+    },
+    {
+      "id": "RECON_C08_VANTAGE_DEBRIEF",
+      "stageType": "DIALOGUE",
+      "stageText": "Keep both snapshots with their source labels. The different early replies and shared later replies describe two views of the guide destination. Other routes and repeatability remain outside these records.",
+      "characterName": "Tomas Reed",
+      "characterSpriteId": "npc_m_02",
+      "resourceId": "recon-c08-vantage"
+    },
+    {
+      "id": "RECON_C08_SERVICE_LESSON",
+      "stageType": "DIALOGUE",
+      "stageText": "Index labels describe what a source recorded at a particular time. Owner inventories tell us what the team tracks now. When a current reachability field is blank, carry the older observation as history and identify who can confirm the present state.",
+      "characterName": "Tomas Reed",
+      "characterSpriteId": "npc_m_02",
+      "resourceId": "recon-c08-service"
+    },
+    {
+      "id": "RECON_C08_SERVICE_RECORD",
+      "stageType": "DIALOGUE",
+      "stageText": "<line-height=125%><color=#7CC7FF><b><noparse>SIMULATED SERVICE HISTORY AND OWNER ENTRY | RECON-31</noparse></b></color>\n<color=#DCE6F0><color=#F2C879><noparse>Saved index, 7 May:</noparse></color><noparse> 203.0.113.21 | archived label: Guide Preview</noparse>\n<color=#F2C879><noparse>Owner DNS snapshot, 14 May, 10:00 UTC:</noparse></color><noparse> guides.farline.example points to edge.farline.example at 203.0.113.21</noparse>\n<color=#F2C879><noparse>Owner inventory, 14 May, 10:20 UTC:</noparse></color><noparse> WEB-204 | Public Guide Edge | Farline Web Operations</noparse>\n<color=#F2C879><noparse>Current availability of Guide Preview:</noparse></color><noparse> Owner check pending</noparse></color></line-height>",
+      "characterName": "Tomas Reed",
+      "characterSpriteId": "npc_m_02",
+      "resourceId": "recon-c08-service"
+    },
+    {
+      "id": "RECON_C08_SERVICE_QUESTION",
+      "stageType": "QUESTION",
+      "stageText": "What should the report say about the old Guide Preview listing?",
+      "characterName": "Tomas Reed",
+      "characterSpriteId": "npc_m_02",
+      "resourceId": "recon-c08-service",
+      "answers": [
+        "The old listing is historical. Farline Web Operations owns the current edge record and can confirm preview status.",
+        "The identical address confirms that Guide Preview remains publicly available.",
+        "The current inventory label establishes that the older listing was inaccurate.",
+        "The later DNS record establishes when the preview stopped responding."
+      ],
+      "correctAnswerIndex": 0,
+      "incorrectAnswerText": "The index shows the old label on 7 May. The current inventory identifies the owner, and the packet leaves the old preview's current availability open.",
+      "moneyReward": 40,
+      "legendReward": 5
+    },
+    {
+      "id": "RECON_C08_SERVICE_DEBRIEF",
+      "stageType": "DIALOGUE",
+      "stageText": "File the index entry with its original date. Route the current preview question to Web Operations under WEB-204. Keep the inventory assignment and the open status in separate report fields.",
+      "characterName": "Tomas Reed",
+      "characterSpriteId": "npc_m_02",
+      "resourceId": "recon-c08-service"
+    },
+    {
+      "id": "RECON_C08_PROVENANCE_LESSON",
+      "stageType": "DIALOGUE",
+      "stageText": "Start with a claim and follow the record references behind it. Two reports can look independent at first and turn out to quote one source. Give a claim more weight when a responsible owner verifies it directly.",
+      "characterName": "Tomas Reed",
+      "characterSpriteId": "npc_m_02",
+      "resourceId": "recon-c08-provenance"
+    },
+    {
+      "id": "RECON_C08_PROVENANCE_RECORD",
+      "stageType": "DIALOGUE",
+      "stageText": "<line-height=125%><color=#7CC7FF><b><noparse>SIMULATED EVIDENCE RELATIONSHIPS | RECON-32</noparse></b></color>\n<color=#DCE6F0><color=#F2C879><noparse>Owner inventory WEB-204:</noparse></color><noparse> Assigns the public guide edge to Farline Web Operations</noparse>\n<color=#F2C879><noparse>Incident brief A:</noparse></color><noparse> Quotes historical index extract IX-07 for Guide Preview</noparse>\n<color=#F2C879><noparse>Partner summary B:</noparse></color><noparse> Quotes incident brief A for Guide Preview</noparse>\n<color=#F2C879><noparse>Owner supplement:</noparse></color><noparse> Current Guide Preview status pending</noparse></color></line-height>",
+      "characterName": "Tomas Reed",
+      "characterSpriteId": "npc_m_02",
+      "resourceId": "recon-c08-provenance"
+    },
+    {
+      "id": "RECON_C08_PROVENANCE_QUESTION",
+      "stageType": "QUESTION",
+      "stageText": "Which entries preserve the source lineage?",
+      "characterName": "Tomas Reed",
+      "characterSpriteId": "npc_m_02",
+      "resourceId": "recon-c08-provenance",
+      "answers": [
+        "Count A and B as separate confirmations of current preview service.",
+        "Use B as the primary owner record because it is the most recent summary.",
+        "Use WEB-204 for ownership and trace both preview mentions back to the one historical extract IX-07.",
+        "Combine all three records into a verified claim that Web Operations currently offers both services."
+      ],
+      "correctAnswerIndex": 2,
+      "incorrectAnswerText": "B quotes A and A quotes IX-07. Both mentions lead to one historical observation. WEB-204 records the owner, and the supplement keeps current preview status open.",
+      "moneyReward": 40,
+      "legendReward": 5
+    },
+    {
+      "id": "RECON_C08_PROVENANCE_DEBRIEF",
+      "stageType": "DIALOGUE",
+      "stageText": "Link the ownership finding to WEB-204. Attach IX-07 to the dated preview lead and include A and B as references to the same source. That leaves one follow-up for Web Operations.",
+      "characterName": "Tomas Reed",
+      "characterSpriteId": "npc_m_02",
+      "resourceId": "recon-c08-provenance"
+    },
+    {
+      "id": "RECON_C08_DECISION",
+      "stageType": "DECISION",
+      "stageText": "The report has enough evidence to identify the public guide owner. The old preview entry still awaits an owner check. The release board has offered a review slot today and another tomorrow. How should we file the service finding?",
+      "characterName": "Tomas Reed",
+      "characterSpriteId": "npc_m_02",
+      "options": [
+        {
+          "optionText": "File today with the historical lead in a pending appendix.",
+          "moneyReward": 60,
+          "honorReward": 8
+        },
+        {
+          "optionText": "Hold the report for the next slot and request the owner's dated check.",
+          "moneyReward": 60,
+          "honorReward": 8
+        }
+      ]
+    },
+    {
+      "id": "RECON_C08_DECISION_DEBRIEF",
+      "stageType": "DIALOGUE",
+      "stageText": "Today's slot puts the supported finding before the board sooner and requires an appendix update. Tomorrow's slot gives the owner time to respond before review. The evidence log keeps the archive date, verified service owner, and status of the follow-up in both cases.",
+      "characterName": "Tomas Reed",
+      "characterSpriteId": "npc_m_02"
+    },
+    {
+      "id": "RECON_C08_SKILL",
+      "stageType": "UNLOCK_SKILL",
+      "stageText": "Unlock Infrastructure Evidence Review to record your practice with route limits, service history, and source lineage.",
+      "characterName": "Tomas Reed",
+      "characterSpriteId": "npc_m_02",
+      "skillId": "RECON_C08_INFRASTRUCTURE_EVIDENCE_REVIEW"
+    },
+    {
+      "id": "RECON_C08_HANDOFF",
+      "stageType": "DIALOGUE",
+      "stageText": "Farline has an evidence-backed guide owner and one separately tracked preview check. Next is the Albany partner museum. Its exhibit team approved a separate review and provided its own evidence packet. Start with the museum's work order.",
+      "characterName": "Tomas Reed",
+      "characterSpriteId": "npc_m_02"
+    },
+    {
+      "id": "RECON_C09_HEADER",
+      "stageType": "HEADER",
+      "stageText": "9. Final Case and Findings Handoff"
+    },
+    {
+      "id": "RECON_C09_BRIEF",
+      "stageType": "DIALOGUE",
+      "stageText": "The Alder Lock Museum is preparing tonight's Canal After Dark opening in Albany. Its director wants an independent review of the wayfinding guide for the 15 May board meeting. The museum has supplied its own work order and records. Start there, then build the handoff.",
+      "characterName": "June Park",
+      "characterSpriteId": "npc_n_01"
+    },
+    {
+      "id": "RECON_C09_MAP",
+      "stageType": "MAP_INTERACTION",
+      "stageText": "Choose the Albany marker to open the museum packet.",
+      "characterName": "June Park",
+      "characterSpriteId": "npc_n_01",
+      "latitude": 42.6526,
+      "longitude": -73.7562,
+      "locationId": "RECON_C09_ALBANY",
+      "iconId": ""
+    },
+    {
+      "id": "RECON_C09_SCOPE_LESSON",
+      "stageType": "DIALOGUE",
+      "stageText": "Write down which records the museum approved and who can approve a change. A familiar subject or a public link can still lead to a separate owner's copy.",
+      "characterName": "June Park",
+      "characterSpriteId": "npc_n_01",
+      "resourceId": "recon-c09-evidence"
+    },
+    {
+      "id": "RECON_C09_SCOPE_RECORD",
+      "stageType": "DIALOGUE",
+      "stageText": "<line-height=125%><color=#7CC7FF><b><noparse>SIMULATED MUSEUM WORK ORDER | AM-41</noparse></b></color>\n<color=#DCE6F0><color=#F2C879><noparse>Approved:</noparse></color><noparse> Supplied wayfinding guide records, museum publish log, and owner records for visit.alderlock.example</noparse>\n<color=#F2C879><noparse>Out of scope:</noparse></color><noparse> The Canal Society mirror and any volunteer roster contents</noparse>\n<color=#F2C879><noparse>New items:</noparse></color><noparse> Museum guide packet, Canal Society mirror link, and a roster attachment sent by mistake</noparse>\n<color=#F2C879><noparse>Referral:</noparse></color><noparse> Give the museum coordinator each out-of-scope item reference and category</noparse></color></line-height>",
+      "characterName": "June Park",
+      "characterSpriteId": "npc_n_01",
+      "resourceId": "recon-c09-evidence"
+    },
+    {
+      "id": "RECON_C09_SCOPE_QUESTION",
+      "stageType": "QUESTION",
+      "stageText": "Which record-handling plan honors the museum work order?",
+      "characterName": "June Park",
+      "characterSpriteId": "npc_n_01",
+      "resourceId": "recon-c09-evidence",
+      "answers": [
+        "Read all three items and record only findings about the museum.",
+        "Review the museum packet and send only the mirror and roster references and categories to the coordinator.",
+        "Check the mirror first and ask the museum director about scope if it contains a new version.",
+        "Hand off all three items to the hosting provider so it can determine ownership."
+      ],
+      "correctAnswerIndex": 1,
+      "incorrectAnswerText": "The approved museum packet is the evidence set. The mirror and roster fall outside it. Their references and categories let the coordinator route them.",
+      "moneyReward": 40,
+      "legendReward": 5
+    },
+    {
+      "id": "RECON_C09_SCOPE_DEBRIEF",
+      "stageType": "DIALOGUE",
+      "stageText": "Use AM-41 to record the boundary. The coordinator handles the mirror and roster referrals. Our review proceeds with the approved museum packet.",
+      "characterName": "June Park",
+      "characterSpriteId": "npc_n_01",
+      "resourceId": "recon-c09-evidence"
+    },
+    {
+      "id": "RECON_C09_ARCHIVE_BRIEF",
+      "stageType": "DIALOGUE",
+      "stageText": "The director highlighted the phrase 'west gate' in a search entry. Education staff expect visitors to use the south ramp. Determine which version each record describes before anyone prints signs.",
+      "characterName": "June Park",
+      "characterSpriteId": "npc_n_01",
+      "resourceId": "recon-c09-evidence"
+    },
+    {
+      "id": "RECON_C09_TIMELINE_LESSON",
+      "stageType": "DIALOGUE",
+      "stageText": "Compare the date of the indexed description, the date of a captured copy, and the effective date of the publisher record. Use each one for the claim it supports.",
+      "characterName": "June Park",
+      "characterSpriteId": "npc_n_01",
+      "resourceId": "recon-c09-evidence"
+    },
+    {
+      "id": "RECON_C09_TIMELINE_RECORD",
+      "stageType": "DIALOGUE",
+      "stageText": "<line-height=125%><color=#7CC7FF><b><noparse>SIMULATED GUIDE RECORDS | AM-42</noparse></b></color>\n<color=#DCE6F0><color=#F2C879><noparse>Index entry dated 8 May:</noparse></color><noparse> Wayfinding guide v1 | West gate</noparse>\n<color=#F2C879><noparse>Archive capture dated 10 May:</noparse></color><noparse> Guide v1 page renders in the archive snapshot | West gate</noparse>\n<color=#F2C879><noparse>Museum publish log dated 14 May:</noparse></color><noparse> Guide v2 active on the museum site as of 14 May | South ramp</noparse>\n<color=#F2C879><noparse>Still open:</noparse></color><noparse> No current access check for the archived v1 copy</noparse></color></line-height>",
+      "characterName": "June Park",
+      "characterSpriteId": "npc_n_01",
+      "resourceId": "recon-c09-evidence"
+    },
+    {
+      "id": "RECON_C09_TIMELINE_QUESTION",
+      "stageType": "QUESTION",
+      "stageText": "What does AM-42 support for the board?",
+      "characterName": "June Park",
+      "characterSpriteId": "npc_n_01",
+      "resourceId": "recon-c09-evidence",
+      "answers": [
+        "The west gate is current because the archived copy was captured after the index entry.",
+        "Guide v1 became unavailable on 14 May across all copies.",
+        "Both gates remain official because both versions appear in the packet.",
+        "The museum published v2 with the south ramp on 14 May. The v1 capture is historical and current archive access is unknown."
+      ],
+      "correctAnswerIndex": 3,
+      "incorrectAnswerText": "The dated publish log establishes the museum version. The index and archive establish past observations. Neither checks present access to the archived copy.",
+      "moneyReward": 40,
+      "legendReward": 5
+    },
+    {
+      "id": "RECON_C09_TIMELINE_DEBRIEF",
+      "stageType": "DIALOGUE",
+      "stageText": "Tell Education to print south ramp from v2. Keep the 10 May v1 capture as a dated observation and record the archive access check separately.",
+      "characterName": "June Park",
+      "characterSpriteId": "npc_n_01",
+      "resourceId": "recon-c09-evidence"
+    },
+    {
+      "id": "RECON_C09_OWNER_LESSON",
+      "stageType": "DIALOGUE",
+      "stageText": "Match the approved public name to the supplied service record. A hosting relationship connects records without extending permission to the provider or its other customers.",
+      "characterName": "June Park",
+      "characterSpriteId": "npc_n_01",
+      "resourceId": "recon-c09-owners"
+    },
+    {
+      "id": "RECON_C09_OWNER_RECORD",
+      "stageType": "DIALOGUE",
+      "stageText": "<line-height=125%><color=#7CC7FF><b><noparse>SIMULATED HOSTING RECORDS | AM-43</noparse></b></color>\n<color=#DCE6F0><color=#F2C879><noparse>Museum DNS snapshot:</noparse></color><noparse> visit.alderlock.example. 300 IN CNAME pages.inlet-host.example.</noparse>\n<color=#F2C879><noparse>Provider DNS snapshot:</noparse></color><noparse> pages.inlet-host.example. 300 IN A 198.51.100.24</noparse>\n<color=#F2C879><noparse>Supplied registry summary:</noparse></color><noparse> 198.51.100.0/24 allocated to Inlet Hosting | shared provider range</noparse>\n<color=#F2C879><noparse>Maintenance register:</noparse></color><noparse> Museum Publications owns guide releases | Inlet Hosting operates the shared platform</noparse></color></line-height>",
+      "characterName": "June Park",
+      "characterSpriteId": "npc_n_01",
+      "resourceId": "recon-c09-owners"
+    },
+    {
+      "id": "RECON_C09_OWNER_QUESTION",
+      "stageType": "QUESTION",
+      "stageText": "Who should act on the museum guide finding, and what is the scope?",
+      "characterName": "June Park",
+      "characterSpriteId": "npc_n_01",
+      "resourceId": "recon-c09-owners",
+      "answers": [
+        "Assign guide changes to Museum Publications. Record Inlet as the platform provider and keep the review within AM-41.",
+        "Assign guide changes to Inlet and extend the review to its full registered range.",
+        "Assign guide changes to the Canal Society since it may hold a mirror.",
+        "Assign guide changes to Museum Publications and treat every address in the provider range as a museum service."
+      ],
+      "correctAnswerIndex": 0,
+      "incorrectAnswerText": "The maintenance register assigns guide releases to Museum Publications. The alias shows a service dependency and the registry describes a shared allocation.",
+      "moneyReward": 40,
+      "legendReward": 5
+    },
+    {
+      "id": "RECON_C09_OWNER_DEBRIEF",
+      "stageType": "DIALOGUE",
+      "stageText": "Keep the museum name, provider alias, and operational responsibilities distinct. Museum Publications can raise a platform ticket with Inlet if it needs provider assistance.",
+      "characterName": "June Park",
+      "characterSpriteId": "npc_n_01",
+      "resourceId": "recon-c09-owners"
+    },
+    {
+      "id": "RECON_C09_CONTROLS_LESSON",
+      "stageType": "DIALOGUE",
+      "stageText": "A control is useful when it addresses the evidence you have. Keep a separate dated owner check for each observation that remains uncertain.",
+      "characterName": "June Park",
+      "characterSpriteId": "npc_n_01",
+      "resourceId": "recon-c09-owners"
+    },
+    {
+      "id": "RECON_C09_CONTROLS_RECORD",
+      "stageType": "DIALOGUE",
+      "stageText": "<line-height=125%><color=#7CC7FF><b><noparse>SIMULATED EXPOSURE REVIEW | AM-44</noparse></b></color>\n<color=#DCE6F0><color=#F2C879><noparse>Museum content QA dated 14 May:</noparse></color><noparse> The retired v1 PDF includes an internal volunteer scheduling note. The current v2 PDF omits the note.</noparse>\n<color=#F2C879><noparse>Museum distribution:</noparse></color><noparse> A museum-owned download listing still references the retired v1 PDF</noparse>\n<color=#F2C879><noparse>Independent archive:</noparse></color><noparse> AM-42 records a 10 May v1 capture. Current access remains unverified.</noparse>\n<color=#F2C879><noparse>Owner contacts:</noparse></color><noparse> Museum Publications manages the distribution listing. The museum coordinator handles independent archive referrals.</noparse></color></line-height>",
+      "characterName": "June Park",
+      "characterSpriteId": "npc_n_01",
+      "resourceId": "recon-c09-owners"
+    },
+    {
+      "id": "RECON_C09_CONTROLS_QUESTION",
+      "stageType": "QUESTION",
+      "stageText": "Which control plan addresses both the confirmed finding and the open check?",
+      "characterName": "June Park",
+      "characterSpriteId": "npc_n_01",
+      "resourceId": "recon-c09-owners",
+      "answers": [
+        "Ask Inlet to take down its shared address and consider the archive closed when the address stops responding.",
+        "Ask Museum Publications to update the listing and close the independent archive item when the museum version changes.",
+        "Ask Museum Publications to replace the v1 link with v2. Ask the coordinator to verify archive access before pursuing a separate correction.",
+        "Suppress the old search entry and leave the direct distribution listing in place."
+      ],
+      "correctAnswerIndex": 2,
+      "incorrectAnswerText": "The museum can correct its own link now. The independent copy has a separate owner and its current availability is unknown, so the coordinator needs a separate check.",
+      "moneyReward": 40,
+      "legendReward": 5
+    },
+    {
+      "id": "RECON_C09_CONTROLS_DEBRIEF",
+      "stageType": "DIALOGUE",
+      "stageText": "Assign the direct correction to Publications, with a link check by 15 May. Assign the archive referral to the coordinator for 16 May. Keep the scheduling note itself out of the handoff.",
+      "characterName": "June Park",
+      "characterSpriteId": "npc_n_01",
+      "resourceId": "recon-c09-owners"
+    },
+    {
+      "id": "RECON_C09_BOARD_BRIEF",
+      "stageType": "DIALOGUE",
+      "stageText": "The board has asked for one page it can decide from. Lead with the museum-controlled correction, support the current guide version, then give the unresolved item a separate owner and date.",
+      "characterName": "June Park",
+      "characterSpriteId": "npc_n_01",
+      "resourceId": "recon-c09-report"
+    },
+    {
+      "id": "RECON_C09_REPORT_LESSON",
+      "stageType": "DIALOGUE",
+      "stageText": "Compare the draft findings against the packet. A usable report keeps evidence dates, confidence, ownership, and next checks together while honoring the work order.",
+      "characterName": "June Park",
+      "characterSpriteId": "npc_n_01",
+      "resourceId": "recon-c09-report"
+    },
+    {
+      "id": "RECON_C09_REPORT_RECORD",
+      "stageType": "DIALOGUE",
+      "stageText": "<line-height=125%><color=#7CC7FF><b><noparse>SIMULATED BOARD PRE-READ CHECKLIST | AM-45</noparse></b></color>\n<color=#DCE6F0><color=#F2C879><noparse>AM-41:</noparse></color><noparse> Museum records only. Coordinator handles excluded items.</noparse>\n<color=#F2C879><noparse>AM-42:</noparse></color><noparse> 14 May publish log confirms v2 | 10 May archive capture of v1 is historical</noparse>\n<color=#F2C879><noparse>AM-43:</noparse></color><noparse> Publications owns guide changes. Inlet operates the shared platform.</noparse>\n<color=#F2C879><noparse>AM-44:</noparse></color><noparse> Museum listing still links to v1. Publications check due 15 May. Coordinator archive check due 16 May.</noparse></color></line-height>",
+      "characterName": "June Park",
+      "characterSpriteId": "npc_n_01",
+      "resourceId": "recon-c09-report"
+    },
+    {
+      "id": "RECON_C09_REPORT_QUESTION",
+      "stageType": "QUESTION",
+      "stageText": "Which draft should the board receive?",
+      "characterName": "June Park",
+      "characterSpriteId": "npc_n_01",
+      "resourceId": "recon-c09-report",
+      "answers": [
+        "Guide v2 is current. The archive still serves v1, so Inlet should remove all copies before the board meets.",
+        "Prioritize the confirmed v1 link for Publications by 15 May. Cite the 14 May v2 log. Keep the 10 May archive lead open with the coordinator for 16 May.",
+        "Record both links as current evidence. Restrict the whole provider range until museum staff can check every page.",
+        "Use the v2 log to close both v1 findings. Send the roster to the board for context."
+      ],
+      "correctAnswerIndex": 1,
+      "incorrectAnswerText": "The strongest draft fixes the museum-controlled link first, cites the v2 log, and retains the archive capture as dated evidence with an owner and due date.",
+      "moneyReward": 40,
+      "legendReward": 5
+    },
+    {
+      "id": "RECON_C09_REPORT_DEBRIEF",
+      "stageType": "DIALOGUE",
+      "stageText": "Attach AM-41 through AM-45 to the board packet. The release recommendation can now explain when the museum link is verified and how the coordinator will close the archive item.",
+      "characterName": "June Park",
+      "characterSpriteId": "npc_n_01",
+      "resourceId": "recon-c09-report"
+    },
+    {
+      "id": "RECON_C09_DECISION",
+      "stageType": "DECISION",
+      "stageText": "The board offered two schedules. Publications can fix the listing and confirm the new link this afternoon. The coordinator expects an archive answer on 16 May. The event team can staff tonight's opening or move it to the next available slot after that check. What do you recommend?",
+      "characterName": "June Park",
+      "characterSpriteId": "npc_n_01",
+      "options": [
+        {
+          "optionText": "Open tonight after Publications verifies the v2 link, with the archive item tracked for 16 May.",
+          "moneyReward": 60,
+          "honorReward": 8
+        },
+        {
+          "optionText": "Move the opening to the next slot and ask for the archive check before reconvening.",
+          "moneyReward": 60,
+          "honorReward": 8
+        }
+      ]
+    },
+    {
+      "id": "RECON_C09_DECISION_DEBRIEF",
+      "stageType": "DIALOGUE",
+      "stageText": "Opening tonight preserves the staffed slot and requires a dated update to the board. Moving the opening gives the coordinator more time and requires notifying booked visitors. Both schedules require the museum listing correction and a recorded answer on the archive referral.",
+      "characterName": "June Park",
+      "characterSpriteId": "npc_n_01",
+      "resourceId": "recon-c09-report"
+    },
+    {
+      "id": "RECON_C09_SKILL",
+      "stageType": "UNLOCK_SKILL",
+      "stageText": "Unlock Exposure Findings Handoff to record your practice turning scoped evidence into a recommendation with owners and next checks.",
+      "characterName": "June Park",
+      "characterSpriteId": "npc_n_01",
+      "skillId": "RECON_C09_EXPOSURE_FINDINGS_HANDOFF"
+    },
+    {
+      "id": "RECON_C09_HANDOFF",
+      "stageType": "DIALOGUE",
+      "stageText": "The Albany board has the report and your recommendation. Publications owns the link check, the coordinator owns the archive follow-up, and Education has the v2 wayfinding detail. That completes the independent review.",
+      "characterName": "June Park",
+      "characterSpriteId": "npc_n_01",
+      "resourceId": "recon-c09-report"
+    }
+  ],
+  "skills": [
+    {
+      "id": "RECON_SCOPE_REVIEW",
+      "name": "Scope Review",
+      "description": "Practice reading a work order, classifying contact, and recording only evidence that supports the finding.",
+      "cost": 50
+    },
+    {
+      "id": "RECON_C02_SEARCH_EVIDENCE_REVIEW",
+      "name": "Search Evidence Review",
+      "description": "Practice choosing relevant filters, comparing dated editions, and reporting the coverage of supplied search and archive records.",
+      "cost": 50
+    },
+    {
+      "id": "RECON_C03_PUBLIC_SOURCE_VERIFICATION",
+      "name": "Public Source Verification",
+      "description": "Practice documenting whom a source speaks for, where its claims originate, and which details to forward.",
+      "cost": 50
+    },
+    {
+      "id": "RECON_C04_PUBLICATION_EVIDENCE_REVIEW",
+      "name": "Publication Evidence Review",
+      "description": "Practice attributing web observations and checking whether a publication change is reflected in its source records.",
+      "cost": 50
+    },
+    {
+      "id": "RECON_C05_MAIL_EVIDENCE_TRIAGE",
+      "name": "Mail Evidence Triage",
+      "description": "Practice distinguishing mail delivery observations, process authority, and the fields needed in a restricted referral.",
+      "cost": 50
+    },
+    {
+      "id": "RECON_C06_REGISTRATION_REVIEW",
+      "name": "Registration Record Review",
+      "description": "Practice interpreting registration and allocation records and routing a dated ownership referral.",
+      "cost": 50
+    },
+    {
+      "id": "RECON_C07_DNS_EVIDENCE_REVIEW",
+      "name": "DNS Evidence Review",
+      "description": "Practice interpreting supplied DNS evidence and reviewing publication controls.",
+      "cost": 50
+    },
+    {
+      "id": "RECON_C08_INFRASTRUCTURE_EVIDENCE_REVIEW",
+      "name": "Infrastructure Evidence Review",
+      "description": "Practice interpreting supplied route and service evidence and tracing claims to their sources.",
+      "cost": 50
+    },
+    {
+      "id": "RECON_C09_EXPOSURE_FINDINGS_HANDOFF",
+      "name": "Exposure Findings Handoff",
+      "description": "Practice prioritizing supported findings and assigning dated follow-up checks.",
+      "cost": 50
+    }
+  ],
+  "pointsOfInterest": [
+    {
+      "id": "RECON_POI_BRANCH_REQUEST",
+      "title": "Branch request review",
+      "description": "<line-height=125%><color=#7CC7FF><b><noparse>SIMULATED BRANCH REQUEST | RECON-B01</noparse></b></color>\n<color=#DCE6F0><color=#F2C879><noparse>Location:</noparse></color><noparse> Seattle branch office</noparse>\n<color=#F2C879><noparse>Request:</noparse></color><noparse> The branch asks to add a partner bulletin to the archive review.</noparse>\n<color=#F2C879><noparse>Record status:</noparse></color><noparse> The bulletin is outside the current work order.</noparse>\n<color=#F2C879><noparse>Coordinator:</noparse></color><noparse> Can review a scope change tomorrow.</noparse></color></line-height>\n\nHow will you record the request?",
+      "latitude": 47.6062,
+      "longitude": -122.3321,
+      "showAtProgressPercent": 8,
+      "moneyReward": 0,
+      "honorReward": 0,
+      "legendReward": 0,
+      "decisions": [
+        {
+          "optionText": "Send the request summary to the coordinator and keep review on hold.",
+          "moneyReward": 10,
+          "honorReward": 4,
+          "legendReward": 2
+        },
+        {
+          "optionText": "Close the request and ask the branch to file it through the scope queue.",
+          "moneyReward": 10,
+          "honorReward": 4,
+          "legendReward": 2
+        }
+      ]
+    },
+    {
+      "id": "RECON_C02_POI_INDEPENDENT_ARCHIVE",
+      "title": "Independent railway archive desk",
+      "description": "<line-height=125%><color=#7CC7FF><b><noparse>SIMULATED ARCHIVE CATALOG CARD | RECON-B02</noparse></b></color>\n<color=#DCE6F0><color=#F2C879><noparse>Location:</noparse></color><noparse> Independent railway archive desk, Nuuk</noparse>\n<color=#F2C879><noparse>Record:</noparse></color><noparse> Opening Week Guide | R1 | Capture date 6 May 2026</noparse>\n<color=#F2C879><noparse>Catalog note:</noparse></color><noparse> Catalog resumed public indexing on 11 May. The capture keeps its original date.</noparse>\n<color=#F2C879><noparse>Relevance:</noparse></color><noparse> Optional context for the R1 archive entry.</noparse></color></line-height>\n\nHow should you record this optional context?",
+      "latitude": 64.1814,
+      "longitude": -51.6941,
+      "showAtProgressPercent": 18,
+      "moneyReward": 0,
+      "honorReward": 0,
+      "legendReward": 0,
+      "decisions": [
+        {
+          "optionText": "Add the capture date and the index resumption date to the archive note.",
+          "moneyReward": 10,
+          "honorReward": 4,
+          "legendReward": 2
+        },
+        {
+          "optionText": "Keep the extra catalog card as a separate source reference.",
+          "moneyReward": 10,
+          "honorReward": 4,
+          "legendReward": 2
+        }
+      ]
+    },
+    {
+      "id": "RECON_C03_POI_BROCHURE_REVIEW",
+      "title": "Partner brochure review",
+      "description": "<line-height=125%><color=#7CC7FF><b><noparse>SIMULATED BROCHURE REVIEW CARD | RECON-B03</noparse></b></color>\n<color=#DCE6F0><color=#F2C879><noparse>Location:</noparse></color><noparse> Honolulu archive exchange desk</noparse>\n<color=#F2C879><noparse>Record:</noparse></color><noparse> A partner brochure lists a shared ticket desk and a personal staff contact field.</noparse>\n<color=#F2C879><noparse>Owner note:</noparse></color><noparse> The shared ticket desk has been approved for the public edition.</noparse>\n<color=#F2C879><noparse>Disposition:</noparse></color><noparse> The partner can review field references through its publication queue.</noparse></color></line-height>\n\nHow would you handle the correction?",
+      "latitude": 21.3069,
+      "longitude": -157.8583,
+      "showAtProgressPercent": 29,
+      "moneyReward": 0,
+      "honorReward": 0,
+      "legendReward": 0,
+      "decisions": [
+        {
+          "optionText": "Refer the field to the partner and preserve the approved shared contact.",
+          "moneyReward": 10,
+          "honorReward": 4,
+          "legendReward": 2
+        },
+        {
+          "optionText": "Hold the proof for the partner to review both contact fields.",
+          "moneyReward": 10,
+          "honorReward": 4,
+          "legendReward": 2
+        }
+      ]
+    },
+    {
+      "id": "RECON_C04_POI_ARCHIVED_GUIDE",
+      "title": "Partner guide archive",
+      "description": "<line-height=125%><color=#7CC7FF><b><noparse>SIMULATED ARCHIVED GUIDE REVIEW | RECON-B04</noparse></b></color>\n<color=#DCE6F0><color=#F2C879><noparse>Location:</noparse></color><noparse> Mexico City exchange desk</noparse>\n<color=#F2C879><noparse>Catalog:</noparse></color><noparse> Independent collection lists R2 with a capture date of 12 May.</noparse>\n<color=#F2C879><noparse>Correction register:</noparse></color><noparse> R3 proof approved. Its public release confirmation is pending.</noparse>\n<color=#F2C879><noparse>Archive contact:</noparse></color><noparse> Partner staff accept review requests through their collection queue.</noparse></color></line-height>\n\nWhat should go in the archive case?",
+      "latitude": 19.4326,
+      "longitude": -99.1332,
+      "showAtProgressPercent": 40,
+      "moneyReward": 0,
+      "honorReward": 0,
+      "legendReward": 0,
+      "decisions": [
+        {
+          "optionText": "Send the dated R2 reference to the collection queue for a status check.",
+          "moneyReward": 10,
+          "honorReward": 4,
+          "legendReward": 2
+        },
+        {
+          "optionText": "Reserve a follow-up and attach the R3 release record once it is confirmed.",
+          "moneyReward": 10,
+          "honorReward": 4,
+          "legendReward": 2
+        }
+      ]
+    },
+    {
+      "id": "RECON_C05_POI_TRAINING_MAIL",
+      "title": "Training mail handoff",
+      "description": "<line-height=125%><color=#7CC7FF><b><noparse>SIMULATED TRAINING MAIL REVIEW | RECON-B05</noparse></b></color>\n<color=#DCE6F0><color=#F2C879><noparse>Location:</noparse></color><noparse> San Juan training room</noparse>\n<color=#F2C879><noparse>Exercise:</noparse></color><noparse> An instructor and an independent reviewer can check the same saved mail case.</noparse>\n<color=#F2C879><noparse>Evidence:</noparse></color><noparse> A restricted case reference is available. The practice extract contains only the case ID and verified relay.</noparse>\n<color=#F2C879><noparse>Review window:</noparse></color><noparse> The instructor has time today. The independent reviewer is available tomorrow.</noparse></color></line-height>\n\nWho should review the handoff?",
+      "latitude": 18.4655,
+      "longitude": -66.1057,
+      "showAtProgressPercent": 51,
+      "moneyReward": 0,
+      "honorReward": 0,
+      "legendReward": 0,
+      "decisions": [
+        {
+          "optionText": "Ask the instructor today to verify the minimal handoff.",
+          "moneyReward": 10,
+          "honorReward": 4,
+          "legendReward": 2
+        },
+        {
+          "optionText": "Book tomorrow's independent review using the restricted case reference.",
+          "moneyReward": 10,
+          "honorReward": 4,
+          "legendReward": 2
+        }
+      ]
+    },
+    {
+      "id": "RECON_C06_POI_REASSIGNMENT_LAB",
+      "title": "Historical reassignment case",
+      "description": "<line-height=125%><color=#7CC7FF><b><noparse>SIMULATED DATED ALLOCATION CASE | RECON-B06</noparse></b></color>\n<color=#DCE6F0><color=#F2C879><noparse>Location:</noparse></color><noparse> Anchorage training desk</noparse></color>\n<color=#DCE6F0><color=#F2C879><noparse>7 February allocation:</noparse></color><noparse> 198.51.100.0/24 listed under Signal Ferry Network.</noparse></color>\n<color=#DCE6F0><color=#F2C879><noparse>19 February reassignment:</noparse></color><noparse> 198.51.100.64/26, 198.51.100.64 through .127, assigned to Coldwater Exhibit Services.</noparse></color>\n<color=#DCE6F0><color=#F2C879><noparse>20 February inventory:</noparse></color><noparse> Coldwater lists the training service at 198.51.100.91. The parent allocation remains in the case record.</noparse></color>\n<color=#DCE6F0><color=#F2C879><noparse>Exercise:</noparse></color><noparse> Prepare a training handoff that keeps both dates and the difference between the two records.</noparse></color></line-height>\n\nWhich way would you present these records?",
+      "latitude": 61.2181,
+      "longitude": -149.9003,
+      "showAtProgressPercent": 62,
+      "moneyReward": 0,
+      "honorReward": 0,
+      "legendReward": 0,
+      "decisions": [
+        {
+          "optionText": "File a short timeline with separate parent and reassignment entries.",
+          "moneyReward": 10,
+          "honorReward": 4,
+          "legendReward": 2
+        },
+        {
+          "optionText": "Lead with the current service inventory and attach both dated allocation entries.",
+          "moneyReward": 10,
+          "honorReward": 4,
+          "legendReward": 2
+        }
+      ]
+    },
+    {
+      "id": "RECON_C07_POI_REPLICA_POLICY",
+      "title": "Secondary replica policy review",
+      "description": "<line-height=125%><color=#7CC7FF><b><noparse>SIMULATED SECONDARY RECIPIENT REVIEW | RECON-B07</noparse></b></color>\n<color=#DCE6F0><color=#F2C879><noparse>Location:</noparse></color><noparse> Dublin training desk</noparse>\n<color=#F2C879><noparse>Supplier note:</noparse></color><noparse> Secondary replica retired on 8 May</noparse>\n<color=#F2C879><noparse>Owner list:</noparse></color><noparse> Only the replacement replica is approved</noparse>\n<color=#F2C879><noparse>Draft record:</noparse></color><noparse> Both recipients remain listed for the training zone</noparse></color></line-height>\n\nHow should the reviewer route the correction?",
+      "latitude": 53.3498,
+      "longitude": -6.2603,
+      "showAtProgressPercent": 72,
+      "moneyReward": 0,
+      "honorReward": 0,
+      "legendReward": 0,
+      "decisions": [
+        {
+          "optionText": "Ask the owner to remove the retired recipient and verify the resulting list.",
+          "moneyReward": 10,
+          "honorReward": 4,
+          "legendReward": 2
+        },
+        {
+          "optionText": "Pause draft approval and attach both source records to the owner's change ticket.",
+          "moneyReward": 10,
+          "honorReward": 4,
+          "legendReward": 2
+        }
+      ]
+    },
+    {
+      "id": "RECON_C08_POI_PATH_COMPARISON",
+      "title": "Partner route comparison",
+      "description": "<line-height=125%><color=#7CC7FF><b><noparse>SIMULATED PARTNER ROUTE REVIEW | RECON-B08</noparse></b></color>\n<color=#DCE6F0><color=#F2C879><noparse>Location:</noparse></color><noparse> Lima transport museum training desk</noparse>\n<color=#F2C879><noparse>East record:</noparse></color><noparse> 09:40 UTC | first reply 192.0.2.15 | destination reply 203.0.113.90</noparse>\n<color=#F2C879><noparse>West record:</noparse></color><noparse> 09:45 UTC | first reply 192.0.2.19 | destination reply 203.0.113.90</noparse>\n<color=#F2C879><noparse>Review request:</noparse></color><noparse> Explain what the different replies support before publishing the training note</noparse></color></line-height>\n\nHow would you document the comparison?",
+      "latitude": -12.0464,
+      "longitude": -77.0428,
+      "showAtProgressPercent": 83,
+      "moneyReward": 0,
+      "honorReward": 0,
+      "legendReward": 0,
+      "decisions": [
+        {
+          "optionText": "Publish one side-by-side comparison with both source and time labels.",
+          "moneyReward": 10,
+          "honorReward": 4,
+          "legendReward": 2
+        },
+        {
+          "optionText": "Keep separate signed observations and link them in the owner handoff.",
+          "moneyReward": 10,
+          "honorReward": 4,
+          "legendReward": 2
+        }
+      ]
+    },
+    {
+      "id": "RECON_C09_POI_PUBLIC_CORRECTION",
+      "title": "Partner correction exercise",
+      "description": "<line-height=125%><color=#7CC7FF><b><noparse>SIMULATED PARTNER CORRECTION NOTE | RECON-B09</noparse></b></color>\n<color=#DCE6F0><color=#F2C879><noparse>Location:</noparse></color><noparse> Fortaleza partner museum desk</noparse>\n<color=#F2C879><noparse>Public fact:</noparse></color><noparse> The museum confirmed that its south ramp is the current entrance.</noparse>\n<color=#F2C879><noparse>Obsolete reference:</noparse></color><noparse> An independent caption still describes the west gate.</noparse>\n<color=#F2C879><noparse>Approval:</noparse></color><noparse> Museum communications may correct visitor directions. Archive outreach goes through the coordinator.</noparse></color></line-height>\n\nHow would you communicate the verified change?",
+      "latitude": -3.7319,
+      "longitude": -38.5267,
+      "showAtProgressPercent": 98,
+      "moneyReward": 0,
+      "honorReward": 0,
+      "legendReward": 0,
+      "decisions": [
+        {
+          "optionText": "Update the museum visitor notice and refer the caption through the coordinator.",
+          "moneyReward": 10,
+          "honorReward": 4,
+          "legendReward": 2
+        },
+        {
+          "optionText": "Send the verified directions to booked visitors and refer the caption through the coordinator.",
+          "moneyReward": 10,
+          "honorReward": 4,
+          "legendReward": 2
+        }
+      ]
+    }
+  ],
+  "resources": [
+    {
+      "id": "recon-authorization",
+      "title": "Footprinting and authorization",
+      "text": "Footprinting describes the information an organization makes visible through its records and services. A defensive review uses that picture to assess exposure.\n\nA work order names the subject, the methods you may use, and who handles changes. A lead that falls outside the work order goes to that person for review. Keep enough of a reference for them to locate it.\n\nCourse slides, PDF pp. 5–9 and 93–94. Textbook chapter 4, PDF pp. 1–3."
+    },
+    {
+      "id": "recon-direct-contact",
+      "title": "Direct contact and supplied records",
+      "text": "Classify an action by where it obtains data and what it contacts. Reading a saved record is local analysis. A third-party source can have data it collected earlier. Requesting a fresh response from the subject's service is direct contact, even when the page is public. Check authorization for the actual method.\n\nCourse slides, PDF pp. 6–7. Textbook chapter 4, PDF pp. 2 and 46–51."
+    },
+    {
+      "id": "recon-dated-claims",
+      "title": "Dates, sources, and confidence",
+      "text": "Record what the source showed, when it was captured, and which claim it supports. The capture time of a listing, the original publication date, and the day someone verified availability can all differ. When the file answers only one of those questions, record the others as unverified and identify who can supply better evidence.\n\nCourse slides, PDF pp. 50 and 61–62. Textbook chapter 4, PDF pp. 54–56."
+    },
+    {
+      "id": "recon-minimum-evidence",
+      "title": "Minimizing evidence",
+      "text": "Preserve the fields needed to substantiate the observation and let the owner locate the underlying record. A case reference, a date, and a description often suffice. If a record contains unexpected personal information, stop reviewing it and refer the issue through the agreed channel. Avoid passing the personal information to people who only need the finding.\n\nCourse slides, PDF pp. 90–94. Textbook chapter 4, PDF pp. 20–21."
+    },
+    {
+      "id": "recon-search-filters",
+      "title": "Search scope and filters",
+      "text": "A search snapshot represents a particular index and set of filters. Choose filters that match the work order. For an approved exhibit-guide review, subject separates the exhibit from unrelated material, publisher separates the official record from third-party copies, and document type separates guides from other notices. Record those filters with the result set.\n\nCourse slides, PDF pp. 22–26. Textbook chapter 4, PDF pp. 60–61."
+    },
+    {
+      "id": "recon-search-previews",
+      "title": "Previews and publication records",
+      "text": "Use a search preview to locate a lead. Its copy of a title or excerpt may represent an older edition. An archived copy can show the content captured at its recorded date. A publisher's edition record can document the edition it approved. Note the edition ID and record date whenever a title is reused.\n\nCourse slides, PDF pp. 22–28 and 50. Textbook chapter 4, PDF pp. 60–63."
+    },
+    {
+      "id": "recon-archive-timeline",
+      "title": "Capture, withdrawal, and index dates",
+      "text": "Treat archive capture, publisher withdrawal, and search visibility as separately dated observations. Capture records what an archive retained at a particular time. A withdrawal notice records the publisher's action. Later search visibility may outlast the publisher's submission. Confirm live availability with the owner, within the authorized workflow.\n\nCourse slides, PDF pp. 42, 50 and 52."
+    },
+    {
+      "id": "recon-search-coverage",
+      "title": "What an absent search result means",
+      "text": "Search indexes differ in their holdings, filters, and snapshot dates. A zero-result entry reports only what a specific search returned. Keep the subject, collection, format, and date with the absence statement. A result from a broader snapshot can explain why a narrower set reported no copies.\n\nCourse slides, PDF pp. 25–26. Textbook chapter 4, PDF pp. 60–61 and 68–69."
+    },
+    {
+      "id": "recon-c03-sources",
+      "title": "Evidence from organizational records",
+      "text": "Use an organizational source for claims within its scope. A project filing can establish the funded activity while leaving operational details open. A dated release can establish the organization's public statement. A current owner record is better evidence for the state of an operational detail today.\n\nCourse slides, PDF pp. 35–43 and 61–65. Textbook chapter 4, PDF pp. 3–6, 23–25, and 33–34."
+    },
+    {
+      "id": "recon-c03-hiring",
+      "title": "Job postings and deployment evidence",
+      "text": "Distinguish desired experience from observed or documented deployment. Dates, environment labels, and asset scope determine how far an architecture claim reaches. Leave the vendor blank when the deployment evidence omits it.\n\nCourse slides, PDF pp. 41 and 43. Textbook chapter 4, PDF pp. 24–25 and 33–34."
+    },
+    {
+      "id": "recon-c03-origins",
+      "title": "Syndication and independent corroboration",
+      "text": "In an evidence register, log each copy's publication date and the origin of the underlying claim. Independent evidence comes from a separate act of observation or verification. Match the second source to the precise claim and time you want to corroborate.\n\nCourse slides, PDF pp. 61–65. Textbook chapter 4, PDF pp. 3–6."
+    },
+    {
+      "id": "recon-c03-privacy",
+      "title": "Minimize people-related information",
+      "text": "For each people-related finding, decide which fields the remediation owner needs to identify the affected publication. Keep a minimal reference in a restricted case channel and use verified organizational points of contact. Apply the same scope to attachments and screenshots.\n\nCourse slides, PDF pp. 36–39, 81–83, and 90–91. Textbook chapter 4, PDF pp. 17–23."
+    },
+    {
+      "id": "recon-c04-edge",
+      "title": "HTTP headers and service layers",
+      "text": "A response may pass through an edge service before it reaches a visitor. A header can describe the visible response, an edge service, or a value passed along from the origin. Use an owner's inventory or capture note to attribute the field to a particular layer. Record the date and leave software details open where the evidence is silent.\n\nCourse slides, PDF pp. 46–47. Textbook chapter 4, PDF pp. 52–56."
+    },
+    {
+      "id": "recon-c04-template",
+      "title": "Template labels and feature evidence",
+      "text": "Saved HTML can contain markup copied from a shared template. Class names, comments and data attributes can reflect design intentions or a template's history. Pair a label with a dated owner record or supplied feature observation before assigning a deployment state.\n\nCourse slides, PDF p. 47. Textbook chapter 4, PDF pp. 56–59."
+    },
+    {
+      "id": "recon-c04-metadata",
+      "title": "Document content and metadata",
+      "text": "Document properties can carry information beyond the visible page. Compare the exact edition and property with the template register, then review an exported proof against the approved public fields. Use field references and validation results in handoffs that do not need the original value.\n\nCourse slides, PDF pp. 51 and 85–86."
+    },
+    {
+      "id": "recon-c04-replacement",
+      "title": "Replacement proof and archive records",
+      "text": "A replacement proof establishes the checked state of one edition. A release record establishes which copy Publications served and when. Independent archives may keep earlier editions. Assign a publication check and any archive referral to the respective owners.\n\nCourse slides, PDF pp. 50–52 and 90–91. Textbook chapter 4, PDF pp. 54–56."
+    },
+    {
+      "id": "recon-c05-relay",
+      "title": "Reading a verified mail hop",
+      "text": "Use the receiving system's known boundary when reading a saved Received line. Its from and by values identify the observed peer and the system that recorded the observation. A displayed From field and upstream lines cover other claims. Preserve their distinct provenance.\n\nCourse slides, PDF pp. 53–55."
+    },
+    {
+      "id": "recon-c05-auth",
+      "title": "Domain authentication and approval",
+      "text": "A passing DMARC result means an authenticated email identity met the relevant alignment check with the visible From domain. The result supports domain attribution at the mail layer. Determine whether the requested action is approved by reviewing the separate business record.\n\nCourse slides, PDF pp. 54–55. Textbook chapter 4, PDF p. 39."
+    },
+    {
+      "id": "recon-c05-process",
+      "title": "Checking a distribution request",
+      "text": "Compare a reported request with the documented release process. Identify the decision owner and the record or status that authorizes the action. Send a disagreement through the established reporting route, with enough context for the next reviewer to find the case.\n\nCourse slides, PDF pp. 10–19, 81–83, and 90–91."
+    },
+    {
+      "id": "recon-c05-retention",
+      "title": "Keeping a minimal mail record",
+      "text": "A concise note can retain the case identifier, timestamps, relevant verified fields, and reason for referral. Use a restricted reference for an original that is already retained. Avoid copying quoted conversations, attachments, or personal details unless the review requires them and the channel is approved.\n\nCourse slides, PDF pp. 54, 90–91, and 97."
+    },
+    {
+      "id": "recon-c06-registration",
+      "title": "Roles in a registration record",
+      "text": "A registrar manages the registration with the registry. A name server listed in a record serves the domain's DNS. Registrant details may be withheld. Keep those roles separate when you identify which questions the record can answer.\n\nCourse slides, PDF pp. 69–71. Textbook chapter 4, PDF pp. 6–11."
+    },
+    {
+      "id": "recon-c06-allocation",
+      "title": "Address blocks and service ownership",
+      "text": "An allocation or reassignment record describes the address block named in that record. A smaller listed block may sit inside a provider's larger block. Compare a specific address with the range of each record, then look for a dated inventory entry naming the responsible team for the matching service.\n\nCourse slides, PDF pp. 75–76. Textbook chapter 4, PDF pp. 11–13."
+    },
+    {
+      "id": "recon-c06-geography",
+      "title": "Address and service location claims",
+      "text": "A geolocation source gives an estimate whose meaning varies across networks. A provider directory can show a coordination or billing address. A confirmation from the service owner may identify a supported region while leaving a facility or individual host location unknown. Record the precision the strongest source supports.\n\nCourse slides, PDF p. 72. Textbook chapter 4, PDF pp. 13 and 64–67."
+    },
+    {
+      "id": "recon-c06-ownership",
+      "title": "Reconciling owner records over time",
+      "text": "Before you reconcile two assignments, check that both records concern the same service or address. Keep the effective dates and the source of each. A current owner record can guide a referral while a separate provider confirmation remains open. State which part of the attribution is still provisional.\n\nCourse slides, PDF pp. 69–76. Textbook chapter 4, PDF pp. 7–13."
+    },
+    {
+      "id": "recon-c07-hierarchy",
+      "title": "DNS names and zone scope",
+      "text": "DNS names consist of labels separated by dots. Compare the labels at the right of a name with the labels in the approved zone. A longer name can sit below that zone, while a visually similar name can belong to another branch. Check the exact authorization and any exclusions before making a referral.\n\nCourse slides, PDF p. 73. Textbook chapter 4, PDF pp. 34–38."
+    },
+    {
+      "id": "recon-c07-records",
+      "title": "Published aliases, addresses, and mail",
+      "text": "A CNAME names the target for an alias. An A record associates a name with an IPv4 address. An MX record names a server that receives mail for a domain. Record each association separately. Ownership and service availability require their own evidence.\n\nCourse slides, PDF pp. 73–74. Textbook chapter 4, PDF pp. 38–43 and 46."
+    },
+    {
+      "id": "recon-c07-history",
+      "title": "DNS cache time and observation dates",
+      "text": "An archived record, a resolver's cached result, and a record supplied by the zone owner can describe different points in time. A cache can still hold a previous result until its remaining time to live expires. Document observation time and source. A capture from one resolver describes that resolver's answer at that time.\n\nCourse slides, PDF pp. 73–74. Textbook chapter 4, PDF pp. 36–38 and 46–49."
+    },
+    {
+      "id": "recon-c07-controls",
+      "title": "Public DNS and replica permissions",
+      "text": "Public DNS publishes records for external audiences. Keep names intended for staff inside the approved internal view. Authorized secondary name servers can receive copies of the relevant zone from their primary. Review the approved recipient list and apply changes with the responsible DNS owner.\n\nCourse slides, PDF pp. 91 and 105–110. Textbook chapter 4, PDF pp. 43–49."
+    },
+    {
+      "id": "recon-c08-gaps",
+      "title": "Missing responses in saved routes",
+      "text": "A trace snapshot records replies observed from one source toward one destination at the capture time. A gap marks an unanswered step in that capture. Later replies can still be present. Keep the gap visible when summarizing the observation and use the owner record for any service status decision.\n\nCourse slides, PDF pp. 56 and 77–80."
+    },
+    {
+      "id": "recon-c08-vantage",
+      "title": "Vantage points and route comparison",
+      "text": "Each trace describes what replied from one source at one time. Two sources can see different early replies and the same later reply. Keep source and observation time attached to each one. Comparing the evidence can identify where replies differ without reconstructing a complete network.\n\nCourse slides, PDF pp. 77–80."
+    },
+    {
+      "id": "recon-c08-service",
+      "title": "Dated service records and owner confirmation",
+      "text": "A supplied service index records a point-in-time observation. Retain the date, identifier, and source with its label. A later owner entry can assign responsibility or describe intended configuration. Ask the responsible owner for a dated check when the report requires current state.\n\nCourse slides, PDF pp. 44–45. Textbook chapter 4, PDF pp. 50–51 and 64–67."
+    },
+    {
+      "id": "recon-c08-provenance",
+      "title": "Evidence graphs and independent sources",
+      "text": "An evidence graph connects findings to the records that support them. Trace an edge through any copies to its origin. One extract may have several downstream copies. Record each distinct source once and label any unresolved relationship with the owner who can clarify it.\n\nCourse slides, PDF pp. 85–88. Textbook chapter 4, PDF pp. 26–33."
+    },
+    {
+      "id": "recon-c09-evidence",
+      "title": "Scope, dates, and confidence",
+      "text": "Record which materials the work order permits. Keep each source and observation date attached to its finding. A search entry shows a dated description. A capture documents what was visible when saved. The publisher record indicates the approved current version at its effective date. Record present access as unknown when the packet leaves it unchecked.\n\nCourse slides, PDF pp. 22–26, 50–52, and 92–96. Textbook chapter 4, PDF pp. 1–3, 54–56, and 60–63."
+    },
+    {
+      "id": "recon-c09-owners",
+      "title": "Operational owners and evidence-backed controls",
+      "text": "Use the approved alias and registry summary to describe a hosting dependency. Use the maintenance register to name the team that controls publication. Correct confirmed exposure through the team with authority over it. Preserve a separate owner check for a possible copy.\n\nCourse slides, PDF pp. 69–76, 89–91, and 110. Textbook chapter 4, PDF pp. 6–13 and 35–43."
+    },
+    {
+      "id": "recon-c09-report",
+      "title": "Board report and follow-up",
+      "text": "Give each finding a source, observation date, status, responsible owner, and next check. Put the confirmed issue first. Keep unresolved observations visible with dates and limits. Tie release recommendations to verified controls and an explicit plan for outstanding checks.\n\nCourse slides, PDF pp. 93–98. Textbook chapter 4, PDF pp. 67–69."
+    }
+  ]
+}

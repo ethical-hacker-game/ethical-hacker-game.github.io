@@ -1,0 +1,10 @@
+Quest #	Topic	Quest Name
+Quest 1:	1. IoT Architecture and Trust Boundaries	IOT_C01
+Quest 2:	2. Attack Surface and Privacy	IOT_C02
+Quest 3:	3. Device Discovery and Inventory	IOT_C03
+Quest 4:	4. Wireless and Network Evidence	IOT_C04
+Quest 5:	5. Availability and Compromise	IOT_C05
+Quest 6:	6. Device Hardening and Firmware	IOT_C06
+Quest 7:	7. Monitoring and Detection	IOT_C07
+Quest 8:	8. Authorized Assessment and Retest	IOT_C08
+Quest 9:	9. Final Case: Commissioning Readiness	IOT_C09
