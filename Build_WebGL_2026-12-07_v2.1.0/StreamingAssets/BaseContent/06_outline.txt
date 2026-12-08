@@ -1,0 +1,9 @@
+Quest #	Topic	Quest Name
+Quest 1:	1. Credential Exposure Triage	U06_LARK_C01_HEADER
+Quest 2:	2. Online Authentication Monitoring	U06_LARK_C02_HEADER
+Quest 3:	3. Password Verifier Storage	U06_LARK_C03_HEADER
+Quest 4:	4. Endpoint Credential Exposure	U06_LARK_C04_HEADER
+Quest 5:	5. AAA and Kerberos Evidence	U06_LARK_C05_HEADER
+Quest 6:	6. Service Identities and Least Privilege	U06_LARK_C06_HEADER
+Quest 7:	7. Password Policy and Recovery	U06_LARK_C07_HEADER
+Quest 8:	8. Final Case: Credential Incident Handoff	U06_LARK_C08_HEADER

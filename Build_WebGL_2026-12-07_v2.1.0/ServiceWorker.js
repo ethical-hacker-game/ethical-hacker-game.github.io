@@ -1,4 +1,4 @@
-const cacheName = "Ersin Dincelli-EthicalHacker-2.0.0";
+const cacheName = "Ersin Dincelli-EthicalHacker-2.1.0";
 const contentToCache = [
     "Build/WebGL.loader.js",
     "Build/WebGL.framework.js",
